@@ -1,0 +1,47 @@
+// The demos on this page and what each one says about itself.
+const DEMO_GROUPS = [
+  {
+    id: 'msc',
+    title: 'GPU effects from my master\'s thesis (2009)',
+    intro: 'Demos from my thesis on programming the GPU for advanced visual effects, University of Lodz. ' +
+      'The originals were C++, OpenGL, GLUT and nVidia Cg; here they run on WebGL 2 with the shaders ported to GLSL. ' +
+      'Left mouse button rotates, right button or wheel zooms.',
+    source: 'https://github.com/marekkijo/sandbox/tree/main/msc',
+    demos: [
+      ['msc_reflection', 'Reflection', 'A mirror torus inside a cube map.', ''],
+      ['msc_refraction', 'Refraction', 'A glass torus bending the environment behind it.', 'L / P: index of refraction ratio'],
+      ['msc_fresnel', 'Fresnel effect', 'Reflection and refraction mixed by the viewing angle.', 'L / P: eta, N / M: Fresnel factor'],
+      ['msc_dispersion', 'Chromatic dispersion', 'The Fresnel effect with a separate refraction index for each colour channel.', 'J / I, K / O, L / P: eta for red, green, blue; N / M: Fresnel factor'],
+      ['msc_lighting', 'Blinn-Phong lighting', 'A coarse sphere lit per vertex or per fragment.', 'V: per vertex / per fragment, W: wireframe, N / M: shininess; right mouse button moves the light'],
+      ['msc_dynamic_texture', 'Dynamic texture', 'A wire cube rendered every frame into a 64 x 64 texture on another cube.', 'F: nearest / smooth filtering; right mouse button turns the inner cube'],
+      ['msc_depth_of_field', 'Depth of field', 'A separable blur whose width follows the distance from the focal plane.', 'W / S / A / D: move, L / P: focal distance, K / O: focal range, J / I: blur power, U / H: blur passes, + / -: cube count'],
+      ['msc_bump_mapping', 'Bump mapping', 'A brick wall as a displaced 512 x 512 grid, or as a flat quad with a normal map generated from that grid.', 'G: geometry / normal map, W: wireframe, N / M: shininess; right mouse button moves the light'],
+      ['msc_vertex_animation', 'Vertex animation', '10,000 points morphing between a random cloud and three text images, animated in the vertex shader.', 'N / M: point size'],
+    ],
+  },
+  {
+    id: 'retro2006',
+    title: 'OpenGL programs from 2006',
+    intro: 'Small OpenGL 1.1 programs written in 2006 against glenv, my own Windows DLL with a panel of buttons and number fields. ' +
+      'Both glenv and the old fixed-function OpenGL are recreated so the original code runs in the browser almost unchanged.',
+    source: 'https://github.com/marekkijo/sandbox/tree/main/retro2006',
+    demos: [
+      ['retro_001_shapes', 'Shapes', 'A box, sphere, cylinder, a twisted shape and a function surface built from points.', 'Buttons on the left, sizes and density on the right'],
+      ['retro_002_snow', 'Koch snow', 'Snow of Koch fractal flakes, each drifting its own way down.', ''],
+      ['retro_003_solar_system', 'Solar system', 'The planets and their moons on inclined orbits, with orbit lines and motion blur.', ''],
+      ['retro_004_light_shadow', 'Light and shading', 'A lit sphere, cone, box and cylinder with smooth or flat shading and motion blur.', ''],
+      ['retro_005_snow_koch', 'Koch snow with fog', 'The snow with fog, lighting and motion blur, plus a Koch fractal editor.', ''],
+      ['retro_005_anaglyph', 'Anaglyph snow', 'The same scene in red and green 3D for anaglyph glasses.', ''],
+      ['retro_008_motion_blur', 'Motion blur', 'A spinning wireframe cube made of cubes, blurred through the accumulation buffer.', ''],
+    ],
+  },
+];
+
+function findDemo(id) {
+  for (const group of DEMO_GROUPS) {
+    for (const [name, title, text, keys] of group.demos) {
+      if (name === id) return { group, name, title, text, keys };
+    }
+  }
+  return null;
+}
