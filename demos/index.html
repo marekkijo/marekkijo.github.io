@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphics demos · Marek Kijo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav><a href="../">Home</a> · <a href="https://github.com/marekkijo/sandbox">Source on GitHub</a></nav>
+    <h1>Graphics demos</h1>
+    <p class="lead">Old graphics programs of mine, ported to WebAssembly so they run right here in the browser. They need WebGL 2 and work best with a mouse and keyboard.</p>
+  </header>
+  <main id="groups"></main>
+  <footer>Marek Kijo · All demos are built from the <a href="https://github.com/marekkijo/sandbox">sandbox</a> repository.</footer>
+  <script src="demos.js"></script>
+  <script>
+    const main = document.getElementById('groups');
+    for (const group of DEMO_GROUPS) {
+      const section = document.createElement('section');
+      section.innerHTML = `<h2></h2><p class="intro"></p><p class="source"><a>Source code</a></p><div class="grid"></div>`;
+      section.querySelector('h2').textContent = group.title;
+      section.querySelector('.intro').textContent = group.intro;
+      section.querySelector('.source a').href = group.source;
+      const grid = section.querySelector('.grid');
+      for (const [name, title, text] of group.demos) {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = `play.html?d=${name}`;
+        card.innerHTML = '<h3></h3><p></p>';
+        card.querySelector('h3').textContent = title;
+        card.querySelector('p').textContent = text;
+        grid.appendChild(card);
+      }
+      main.appendChild(section);
+    }
+  </script>
+</body>
+</html>
