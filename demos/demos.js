@@ -32,6 +32,7 @@ const DEMO_GROUPS = [
       ['retro_004_light_shadow', 'Light and shading', 'A lit sphere, cone, box and cylinder with smooth or flat shading and motion blur.', ''],
       ['retro_005_snow_koch', 'Koch snow with fog', 'The snow with fog, lighting and motion blur, plus a Koch fractal editor.', ''],
       ['retro_005_anaglyph', 'Anaglyph snow', 'The same scene in red and green 3D for anaglyph glasses.', ''],
+      ['retro_006_stl_viewer', 'STL viewer', 'A viewer for STL models, filled or as a wireframe.', 'Buttons on the left pick the model and how it is drawn'],
       ['retro_008_motion_blur', 'Motion blur', 'A spinning wireframe cube made of cubes, blurred through the accumulation buffer.', ''],
     ],
   },
