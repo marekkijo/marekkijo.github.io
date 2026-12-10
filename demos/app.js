@@ -1,6 +1,7 @@
 // The demos page: a gallery of cards, and a stage that runs one demo at a time with its controls beside it.
 // A demo runs in an iframe (frame.html) and describes its own controls; this page draws them, shows which keys
-// and gestures do what, and passes changes back. The address names the demo on the stage: #/msc_fresnel.
+// and gestures do what, and passes changes back. The address names the demo on the stage, #/msc_fresnel, or a
+// group of the gallery to scroll to, #group-msc.
 (() => {
   'use strict';
 
@@ -11,6 +12,8 @@
         'browser. Pick one: its controls sit beside the picture and work with a mouse, a keyboard or a touch screen.',
       all: 'All demos',
       sourceAll: 'Source on GitHub',
+      description: 'Graphics programs by Marek Kijo from 2006 to today, running in the browser through WebAssembly: ' +
+        'GPU effects, OpenGL classics, a chess game and a raycaster.',
       source: 'Source code',
       video: 'Video of the original',
       how: 'How it works',
@@ -50,6 +53,8 @@
         'w przeglądarce. Wybierz jedno: sterowanie jest obok obrazu i działa myszą, klawiaturą albo dotykiem.',
       all: 'Wszystkie dema',
       sourceAll: 'Kod na GitHubie',
+      description: 'Programy graficzne Marka Kijo od 2006 roku do dziś, działające w przeglądarce dzięki WebAssembly: ' +
+        'efekty GPU, klasyki OpenGL, gra w szachy i raycaster.',
       source: 'Kod źródłowy',
       video: 'Film z oryginału',
       how: 'Jak to działa',
@@ -489,6 +494,7 @@
       $(id).title = t(key);
       $(id).setAttribute('aria-label', t(key));
     }
+    document.querySelector('meta[name="description"]').content = t('description');
     document.title = `${current ? `${pick(current.title)} · ` : ''}${t('title')} · Marek Kijo`;
     if (!current) return;
     const at = demos.indexOf(current);
@@ -498,8 +504,9 @@
     $('demo-how').hidden = !current.about;
     $('demo-about').textContent = current.about ? pick(current.about) : '';
     $('demo-source').href = current.group.source;
-    $('demo-video').hidden = !current.group.video;
-    if (current.group.video) $('demo-video').href = current.group.video;
+    const video = current.video || current.group.video;
+    $('demo-video').hidden = !video;
+    if (video) $('demo-video').href = video;
     $('position').textContent = `${at + 1} / ${demos.length}`;
     $('previous').href = `#/${demos[(at + demos.length - 1) % demos.length].name}`;
     $('next').href = `#/${demos[(at + 1) % demos.length].name}`;
@@ -512,7 +519,7 @@
   }
 
   function buildGallery() {
-    $('gallery').replaceChildren(...DEMO_GROUPS.map((group) => h('section', { class: 'group' },
+    $('gallery').replaceChildren(...DEMO_GROUPS.map((group) => h('section', { class: `group${group.demos.length === 1 ? ' single' : ''}`, id: `group-${group.id}` },
       h('h2', { text: pick(group.title) }),
       h('p', { class: 'intro', text: pick(group.intro) }),
       h('div', { class: 'cards' }, group.demos.map((demo) => h('a', { class: 'card', href: `#/${demo.name}`, 'data-demo': demo.name },
@@ -538,6 +545,9 @@
       document.body.classList.remove('playing');
       showTexts();
       for (const link of document.querySelectorAll('[data-demo]')) link.classList.remove('current');
+      // The address can also name a group of the gallery, as in #group-msc.
+      const group = /^group-\w+$/.test(name) && document.getElementById(name);
+      if (group) group.scrollIntoView();
     }
   }
 

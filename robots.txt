@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /massively/
+
+Sitemap: https://marekkijo.github.io/sitemap.xml

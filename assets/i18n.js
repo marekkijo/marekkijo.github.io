@@ -10,6 +10,9 @@
       'nav.skills': 'Umiejętności',
       'nav.projects': 'Projekty',
       'nav.education': 'Wykształcenie',
+      'nav.archive': 'Archiwum',
+      'pr.archive.title': 'Archiwum',
+      'pr.archive.text': 'Filmy z moich programów, rendery z 3ds Max z 2002 roku, mapy do Half-Life i moja strona z 2005 roku.',
       'hero.eyebrow': 'Staff Software Engineer',
       'hero.title': 'C++ i grafika czasu rzeczywistego',
       'hero.summary': 'Ponad 17 lat z C++, głównie wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly.',
@@ -42,7 +45,8 @@
       'job.tomtom.meta': 'Łódź · 2016 – 2019',
       'job.tomtom.body':
         '<li>Wieloplatformowe renderowanie map w C++ i OpenGL ES 3.0 na Androida, iOS i desktop.</li>' +
-        '<li>Usługa w chmurze składająca kafelki map w locie.</li>',
+        '<li>Usługa w chmurze składająca kafelki map w locie.</li>' +
+        '<li>Projekt renderowania zdobył później <a href="https://www.tiobe.com/news/item/qa-award-2021-q4/">nagrodę jakości oprogramowania TIOBE</a> dla projektów średniej wielkości (Q4 2021).</li>',
       'job.samsung.meta': 'Łódź · 2013 – 2016',
       'job.samsung.body':
         '<li>OpenGL ES 3.x w symulatorze GPU i sterowniku trybu użytkownika.</li>' +
@@ -55,7 +59,7 @@
         '<li>Fluid-Desk: narzędzia produkcyjne w C++ i .NET.</li>' +
         '<li>Comarch: komunikatory mobilne i automatyzacja testów.</li>',
       'h.skills': 'Umiejętności',
-      'sk.lang': 'Języki',
+      'sk.lang': 'Języki programowania',
       'sk.mt': 'Wielowątkowość',
       'sk.ood': 'Projektowanie obiektowe',
       'sk.gpu': 'Grafika i GPU',
@@ -69,21 +73,19 @@
       'sk.vscode': 'Rozszerzenia VS Code',
       'sk.platforms': 'Platformy',
       'sk.browser': 'Przeglądarka',
+      'sk.spoken': 'Języki',
+      'sk.polish': 'polski (ojczysty)',
+      'sk.english': 'angielski (swobodny w pracy)',
+      'sk.german': 'niemiecki (podstawowy)',
       'h.projects': 'Projekty',
       'pr.demos.title': 'Dema graficzne w przeglądarce',
-      'pr.demos.text': 'Grafika była moim hobby na długo przed tym, zanim stała się pracą. Efekty GPU z mojej pracy magisterskiej, programy OpenGL z 2006 roku, szachy z 2010 roku i raycaster, wszystko przeniesione do WebAssembly, więc działa właśnie tutaj.',
-      'pr.ray.title': 'Raycaster',
-      'pr.ray.text': 'Raycaster w stylu strzelanek z początku lat 90., napisany od zera w C++.',
-      'pr.chess.text': 'Szachy z 2010 roku z moim własnym silnikiem i biblioteką animacji.',
-      'pr.sandbox.text': 'Kod źródłowy C++ wszystkich dem, budowany na desktop i WebAssembly z CMake i vcpkg.',
-      'pr.videos': 'Starsze projekty graficzne i symulacje na YouTube',
-      'video.yHDxmXjkPzA': 'Głębia ostrości',
-      'video.dIpI1zB4uWA': 'Kółko i krzyżyk 3D',
-      'video.2GSG4ZeNZnM': 'Symulacja chmur',
-      'video.L7lmUd2WyWg': 'Problem komiwojażera z siecią neuronową',
+      'pr.demos.text': 'Grafika była moim hobby na długo przed tym, zanim stała się pracą. Wszystko tutaj to C++ zbudowany dla WebAssembly, więc działa na tej stronie: efekty GPU z mojej pracy magisterskiej, programy OpenGL z 2006 roku, szachy z 2010 roku, raycaster i nowsze eksperymenty.',
+      'pr.all': 'Wszystkie dema',
+      'pr.source': 'Kod źródłowy',
+      'pr.videos': 'Nagrania oryginalnych programów',
       'h.education': 'Wykształcenie',
       'edu.degree': 'Magister informatyki stosowanej · Uniwersytet Łódzki · 2009',
-      'edu.thesis': 'Praca magisterska: <em>Programowanie procesora graficznego do zaawansowanych efektów wizualnych</em> (C++, OpenGL, nVidia Cg). Dema z niej <a href="demos/">działają w przeglądarce</a>.',
+      'edu.thesis': 'Praca magisterska: <em>Programowanie procesora graficznego w celu uzyskania zaawansowanych efektów wizualnych</em> (C++, OpenGL, nVidia Cg). Dema z niej <a href="demos/">działają w przeglądarce</a>.',
       'edu.hobbies': 'Poza klawiaturą: fotografia, demoscena, wydajność sprzętu i retro konsole przenośne.',
       'footer.source': 'Kod źródłowy dem',
     },
@@ -97,7 +99,8 @@
   const originalMeta = { title: document.title, description: meta.content };
 
   function apply(lang) {
-    const dict = STRINGS[lang] || {};
+    // A page may add its own strings (window.PAGE_STRINGS, set before this script).
+    const dict = Object.assign({}, STRINGS[lang], (window.PAGE_STRINGS || {})[lang]);
     for (const n of nodes) {
       const s = dict[n.dataset.i18n];
       n.innerHTML = s !== undefined ? s : original.get(n);
@@ -105,6 +108,7 @@
     document.title = dict['meta.title'] || originalMeta.title;
     meta.content = dict['meta.description'] || originalMeta.description;
     document.documentElement.lang = lang;
+    if (window.renderProjects) window.renderProjects(lang);
     for (const b of document.querySelectorAll('.lang button')) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     }
