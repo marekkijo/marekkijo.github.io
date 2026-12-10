@@ -91,8 +91,8 @@ const DEMO_GROUPS = [
         name: 'msc_depth_of_field',
         title: { en: 'Depth of field', pl: 'Głębia ostrości' },
         text: {
-          en: 'A separable blur whose width follows the distance from the focal plane, in one of three scenes.',
-          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w jednej z trzech scen.',
+          en: 'A separable blur whose width follows the distance from the focal plane, in four scenes inside a cube map they reflect.',
+          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w czterech scenach wewnątrz odbijanej przez nie mapy sześciennej.',
         },
         about: {
           en: 'As through a camera lens, only what is at the focal distance is sharp. The scene shader writes the distance of each pixel from the focal plane into the alpha channel. Then a blur runs several times, horizontally and then vertically (separable, so much cheaper than a 2D blur), and its width at each pixel follows that distance. Two framebuffers take turns as the source and the target of each pass.',
@@ -325,8 +325,8 @@ const DEMO_GROUPS = [
           pl: 'Biblioteka animacji z RealChess osobno: jej 31 funkcji wygładzania rysowanych na żywo i punkt, który można wysłać przez ekran dowolną z nich.',
         },
         about: {
-          en: 'Curves: each of the 31 easings animates a value while a linear tween moves the time axis, and the plot is drawn from what the library writes, frame by frame. Point: tap to send a point there with the chosen easing, next to the same trip done linearly. tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
-          pl: 'Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, obok tej samej drogi pokonanej liniowo. tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
+          en: 'Curves: each of the 31 easings animates a value while a linear tween moves the time axis, and the plot is drawn from what the library writes, frame by frame; tap a curve to open it in the Point view. Point: tap to send a point there with the chosen easing, next to the same trip done linearly. tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
+          pl: 'Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce; dotknij krzywej, aby otworzyć ją w widoku Punkt. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, obok tej samej drogi pokonanej liniowo. tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
         },
       },
     ],
@@ -542,6 +542,8 @@ const CONTROL_NAMES_PL = {
   'Shininess': 'Połysk',
   'Light distance': 'Odległość światła',
   'Smooth texture filtering': 'Wygładzanie tekstury',
+  'Auto-rotate': 'Automatyczny obrót',
+  'Auto-rotate the cube in the texture': 'Automatyczny obrót sześcianu w teksturze',
   'Focal distance': 'Odległość ostrości',
   'Focal range': 'Zakres ostrości',
   'Blur power': 'Siła rozmycia',
@@ -572,6 +574,9 @@ const CONTROL_NAMES_PL = {
   'Cube of cubes': 'Sześcian z sześcianów',
   'Avenue of spheres': 'Aleja kul',
   'Spiral of rings': 'Spirala pierścieni',
+  'Colonnade': 'Kolumnada',
+  'Environment map': 'Mapa otoczenia',
+  'Reflections': 'Odbicia',
   // Metaballs
   'Material': 'Materiał',
   'Glass': 'Szkło',
@@ -645,7 +650,7 @@ const CONTROL_NAMES_PL = {
   'Easing': 'Funkcja',
   'Duration (s)': 'Czas trwania (s)',
   'Compare with LINEAR': 'Porównaj z LINEAR',
-  'Send the point there (Point view)': 'Wyślij tam punkt (widok Punkt)',
+  'Curves: open an easing in the Point view; Point: send the point there': 'Krzywe: otwórz funkcję w widoku Punkt; Punkt: wyślij tam punkt',
   // Raycaster and voxels
   'Textures': 'Tekstury',
   'Darker with distance': 'Ciemniej z odległością',
