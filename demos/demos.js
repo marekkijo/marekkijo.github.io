@@ -266,6 +266,31 @@ const DEMO_GROUPS = [
     ],
   },
   {
+    id: 'hl_maps',
+    title: { en: 'Half-Life maps (2002 to 2003)', pl: 'Mapy do Half-Life (2002 – 2003)' },
+    intro: {
+      en: 'Levels I built in QuArK for Half-Life in 2002 and 2003: rooms, doors, buttons, triggers and scripted characters. ' +
+        'A viewer of my own reads the original .map files and shows them in 3D.',
+      pl: 'Poziomy, które w latach 2002 – 2003 budowałem w QuArK-u do Half-Life: pomieszczenia, drzwi, przyciski, triggery i oskryptowane postacie. ' +
+        'Moja przeglądarka czyta oryginalne pliki .map i pokazuje je w 3D.',
+    },
+    source: 'https://github.com/marekkijo/sandbox/tree/main/hl_maps',
+    demos: [
+      {
+        name: 'hl_maps',
+        title: { en: 'Half-Life maps', pl: 'Mapy do Half-Life' },
+        text: {
+          en: 'Nine maps in 3D, with their entities in colours of their kind and lines from every button and trigger to what it fires. Orbit around a map or fly through it from where the player starts; tap an entity to see what it is.',
+          pl: 'Dziewięć map w 3D, z encjami w kolorach ich rodzaju i liniami od każdego przycisku i triggera do tego, co uruchamia. Można krążyć wokół mapy albo przelecieć przez nią z miejsca startu gracza; kliknięcie encji pokazuje, czym jest.',
+        },
+        about: {
+          en: 'A .map file is text: entities with key/value pairs, and brushes, each a convex solid written as the planes of its faces (three points each). The viewer turns every plane into a large square and cuts it by all the other planes of the brush; what is left is that face as a polygon. The textures belong to the game, so the faces are coloured by the texture name instead. Doors are blue, buttons cyan, triggers orange and see-through, characters red, weapons and ammunition yellow; the lines go from an entity to those whose name is its target. The light entities (switched off by default) are drawn in their own colour.',
+          pl: 'Plik .map to tekst: encje z parami klucz/wartość i bryły (brushe), z których każda jest wypukła i zapisana jako płaszczyzny ścian (po trzy punkty). Przeglądarka zamienia każdą płaszczyznę w duży kwadrat i przycina go wszystkimi innymi płaszczyznami bryły; to, co zostaje, to ściana jako wielokąt. Tekstury należą do gry, więc ściany są kolorowane według nazwy tekstury. Drzwi są niebieskie, przyciski turkusowe, triggery pomarańczowe i półprzezroczyste, postacie czerwone, broń i amunicja żółte; linie biegną od encji do tych, których nazwa jest jej celem. Encje świateł (domyślnie ukryte) mają kolor swojego światła.',
+        },
+      },
+    ],
+  },
+  {
     id: 'glow',
     title: { en: 'Glow (2007, rebuilt)', pl: 'Glow (2007, rekonstrukcja)' },
     intro: {
@@ -522,6 +547,33 @@ const DEMO_GROUPS = [
 ];
 
 const CONTROL_NAMES_PL = {
+  // Half-Life maps
+  'Entity': 'Encja',
+  'Whole map': 'Cała mapa',
+  'Camera': 'Kamera',
+  'Orbit': 'Orbita',
+  'Fly': 'Lot',
+  'Fly speed': 'Prędkość lotu',
+  'Cut from above': 'Przekrój od góry',
+  'Doors, buttons, walls': 'Drzwi, przyciski, ściany',
+  'Triggers and ladders': 'Triggery i drabiny',
+  'Characters and items': 'Postacie i przedmioty',
+  'Lights': 'Światła',
+  'What fires what': 'Co uruchamia co',
+  'Turn (orbit) / look (fly)': 'Obrót (orbita) / rozglądanie (lot)',
+  'Move sideways': 'Przesuń w bok',
+  'Closer / further': 'Bliżej / dalej',
+  'Pick an entity': 'Wybierz encję',
+  'Down / up (fly)': 'W dół / w górę (lot)',
+  'Buttons and doors on hinges (2002)': 'Przyciski i drzwi na zawiasach (2002)',
+  'Rakieta: the rocket silo (2002)': 'Rakieta: silos rakietowy (2002)',
+  'The big one: 1600 brushes, 256 lights (2002)': 'Ta duża: 1600 brył, 256 świateł (2002)',
+  'Every weapon, a scientist and a script (2002)': 'Cała broń, naukowiec i skrypt (2002)',
+  'Two armies behind doors (2003)': 'Dwie armie za drzwiami (2003)',
+  'Guards against soldiers (2003)': 'Strażnicy przeciw żołnierzom (2003)',
+  'School (2003)': 'Szkoła (2003)',
+  'Crossbow range (2002)': 'Strzelnica z kuszą (2002)',
+  'The first room (2002)': 'Pierwszy pokój (2002)',
   // What the pointer does
   'Rotate': 'Obrót',
   'Zoom': 'Przybliżenie',

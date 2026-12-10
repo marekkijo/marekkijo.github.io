@@ -10,6 +10,9 @@
       'nav.skills': 'Umiejętności',
       'nav.projects': 'Projekty',
       'nav.education': 'Wykształcenie',
+      'nav.archive': 'Archiwum',
+      'pr.archive.title': 'Archiwum',
+      'pr.archive.text': 'Filmy z moich programów, rendery z 3ds Max z 2002 roku, mapy do Half-Life i moja strona z 2005 roku.',
       'hero.eyebrow': 'Staff Software Engineer',
       'hero.title': 'C++ i grafika czasu rzeczywistego',
       'hero.summary': 'Ponad 17 lat z C++, głównie wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly.',
@@ -96,7 +99,8 @@
   const originalMeta = { title: document.title, description: meta.content };
 
   function apply(lang) {
-    const dict = STRINGS[lang] || {};
+    // A page may add its own strings (window.PAGE_STRINGS, set before this script).
+    const dict = Object.assign({}, STRINGS[lang], (window.PAGE_STRINGS || {})[lang]);
     for (const n of nodes) {
       const s = dict[n.dataset.i18n];
       n.innerHTML = s !== undefined ? s : original.get(n);
