@@ -22,6 +22,10 @@ const DEMO_GROUPS = [
           en: 'A mirror torus inside a cube map. The model and the background can be changed.',
           pl: 'Lustrzany torus wewnątrz mapy sześciennej. Model i tło można zmieniać.',
         },
+        about: {
+          en: 'For every pixel the shader reflects the direction of view about the surface normal (reflect in GLSL) and looks that direction up in a cube map: six photographs of the surroundings on the faces of a cube. The surroundings are never drawn again, so the mirror costs one texture read per pixel.',
+          pl: 'Dla każdego piksela shader odbija kierunek patrzenia względem normalnej powierzchni (reflect w GLSL) i odczytuje ten kierunek z mapy sześciennej: sześciu zdjęć otoczenia na ścianach sześcianu. Otoczenie nie jest rysowane ponownie, więc lustro kosztuje jeden odczyt tekstury na piksel.',
+        },
       },
       {
         name: 'msc_refraction',
@@ -29,6 +33,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'A glass torus bending the environment behind it. The model and the background can be changed.',
           pl: 'Szklany torus załamujący obraz otoczenia za sobą. Model i tło można zmieniać.',
+        },
+        about: {
+          en: 'As with reflection, but the direction of view is bent by Snell\'s law (refract in GLSL) with the ratio of the refraction indices of air and glass, and the bent ray reads the cube map. Only the first surface is taken into account: cheap, and convincing enough. L and P change the ratio.',
+          pl: 'Jak przy odbiciu, ale kierunek patrzenia jest załamywany zgodnie z prawem Snelliusa (refract w GLSL) ze stosunkiem współczynników załamania powietrza i szkła, a załamany promień czyta mapę sześcienną. Liczy się tylko pierwsza powierzchnia: tanio i wystarczająco przekonująco. L i P zmieniają ten stosunek.',
         },
       },
       {
@@ -38,6 +46,10 @@ const DEMO_GROUPS = [
           en: 'Reflection and refraction mixed by the viewing angle. The model and the background can be changed.',
           pl: 'Odbicie i załamanie mieszane zależnie od kąta patrzenia. Model i tło można zmieniać.',
         },
+        about: {
+          en: 'Real glass reflects more when seen at a grazing angle and lets more light through when seen head on. The shader reads both a reflected and a refracted ray from the cube map and mixes them by the angle between the view and the normal; the Fresnel factor sets how fast the mix changes with the angle.',
+          pl: 'Prawdziwe szkło odbija więcej, gdy patrzymy na nie pod ostrym kątem, a przepuszcza więcej, gdy patrzymy na wprost. Shader odczytuje z mapy sześciennej promień odbity i załamany i miesza je zależnie od kąta między kierunkiem patrzenia a normalną; współczynnik Fresnela decyduje, jak szybko ta proporcja zmienia się z kątem.',
+        },
       },
       {
         name: 'msc_dispersion',
@@ -45,6 +57,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'The Fresnel effect with a separate refraction index for each colour channel. The model and the background can be changed.',
           pl: 'Efekt Fresnela z osobnym współczynnikiem załamania dla każdej składowej koloru. Model i tło można zmieniać.',
+        },
+        about: {
+          en: 'A prism splits white light because each wavelength bends by a different amount. Here the refracted ray is computed three times, with a separate ratio for red, green and blue, and each colour channel is read from its own direction, which gives coloured fringes at the edges. The result is mixed with the reflection as in the Fresnel effect.',
+          pl: 'Pryzmat rozszczepia białe światło, bo każda długość fali załamuje się inaczej. Tutaj promień załamany jest liczony trzy razy, z osobnym współczynnikiem dla czerwieni, zieleni i błękitu, a każda składowa koloru jest czytana z własnego kierunku, co daje kolorowe obwódki na krawędziach. Wynik jest mieszany z odbiciem jak w efekcie Fresnela.',
         },
       },
       {
@@ -54,6 +70,10 @@ const DEMO_GROUPS = [
           en: 'A coarse sphere lit per vertex or per fragment.',
           pl: 'Zgrubna kula oświetlana per wierzchołek albo per fragment.',
         },
+        about: {
+          en: 'Blinn-Phong lighting: diffuse light from the angle between the normal and the light, and a highlight from the half vector between the light and the view. Per vertex, the light is computed at the corners of a 10 x 10 sphere and blended across each triangle, so the highlight smears and jumps from vertex to vertex; per fragment, it is computed for every pixel and stays round. V switches between the two.',
+          pl: 'Oświetlenie Blinna-Phonga: światło rozproszone z kąta między normalną a kierunkiem światła i odblask z wektora połówkowego między światłem a kierunkiem patrzenia. Per wierzchołek światło jest liczone w narożnikach kuli 10 x 10 i interpolowane na trójkątach, więc odblask się rozmywa i skacze od wierzchołka do wierzchołka; per fragment jest liczone dla każdego piksela i pozostaje okrągłe. V przełącza między nimi.',
+        },
       },
       {
         name: 'msc_dynamic_texture',
@@ -61,6 +81,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'A wire cube rendered every frame into a 64 x 64 texture on another cube.',
           pl: 'Druciany sześcian rysowany co klatkę do tekstury 64 x 64 nałożonej na drugi sześcian.',
+        },
+        about: {
+          en: 'Render to texture: every frame the wire cube is drawn into a framebuffer object of 64 x 64 pixels, and that picture becomes the texture on the faces of the big cube. In 2009 it was copied from the screen with glCopyTexImage2D. F turns on smooth filtering of the small texture.',
+          pl: 'Renderowanie do tekstury: co klatkę druciany sześcian jest rysowany do bufora ramki 64 x 64 piksele, a ten obraz staje się teksturą na ścianach dużego sześcianu. W 2009 roku był kopiowany z ekranu funkcją glCopyTexImage2D. F włącza wygładzanie tej małej tekstury.',
         },
       },
       {
@@ -70,6 +94,10 @@ const DEMO_GROUPS = [
           en: 'A separable blur whose width follows the distance from the focal plane, in one of three scenes.',
           pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w jednej z trzech scen.',
         },
+        about: {
+          en: 'As through a camera lens, only what is at the focal distance is sharp. The scene shader writes the distance of each pixel from the focal plane into the alpha channel. Then a blur runs several times, horizontally and then vertically (separable, so much cheaper than a 2D blur), and its width at each pixel follows that distance. Two framebuffers take turns as the source and the target of each pass.',
+          pl: 'Jak w obiektywie aparatu, ostre jest tylko to, co leży w odległości ostrości. Shader sceny zapisuje odległość każdego piksela od płaszczyzny ostrości w kanale alfa. Potem kilka razy działa rozmycie, poziomo i pionowo (separowalne, więc dużo tańsze niż rozmycie 2D), a jego szerokość w każdym pikselu zależy od tej odległości. Dwa bufory ramki na zmianę są źródłem i celem kolejnych przebiegów.',
+        },
       },
       {
         name: 'msc_bump_mapping',
@@ -78,6 +106,10 @@ const DEMO_GROUPS = [
           en: 'A brick wall as a displaced 512 x 512 grid, or as a flat quad with a normal map generated from that grid.',
           pl: 'Ceglany mur jako przemieszczona siatka 512 x 512 albo płaski prostokąt z mapą normalnych wyliczoną z tej siatki.',
         },
+        about: {
+          en: 'Two ways to make a wall bumpy. Geometry: a 512 x 512 grid whose vertices are pushed out by a height map, over half a million triangles. Normal map: a flat quad of two triangles whose lighting takes the normal from a texture, which is computed from that grid when the demo starts. G switches between them and W shows the triangles; from the front the two look almost the same.',
+          pl: 'Dwa sposoby na wypukły mur. Geometria: siatka 512 x 512, której wierzchołki wypycha mapa wysokości, ponad pół miliona trójkątów. Mapa normalnych: płaski prostokąt z dwóch trójkątów, którego oświetlenie bierze normalną z tekstury, wyliczonej z tej siatki przy starcie dema. G przełącza między nimi, a W pokazuje trójkąty; z przodu oba wyglądają prawie tak samo.',
+        },
       },
       {
         name: 'msc_vertex_animation',
@@ -85,6 +117,10 @@ const DEMO_GROUPS = [
         text: {
           en: '10,000 points morphing between a random cloud and three text images, animated in the vertex shader.',
           pl: '10 000 punktów przechodzących między losową chmurą a trzema napisami, animowanych w vertex shaderze.',
+        },
+        about: {
+          en: 'The point sets are uploaded to the GPU once. Every frame the vertex shader gets two of them and the time, and moves each point from its place in one set to its place in the next along an S-curve; after each transition the sets shift by one. Nothing is sent to the GPU while the points fly.',
+          pl: 'Zestawy punktów trafiają do GPU raz. Co klatkę vertex shader dostaje dwa z nich i czas, i przesuwa każdy punkt z miejsca w jednym zestawie do miejsca w następnym po krzywej S; po każdym przejściu zestawy przesuwają się o jeden. Podczas lotu punktów nic nie jest wysyłane do GPU.',
         },
       },
     ],
@@ -108,6 +144,10 @@ const DEMO_GROUPS = [
           en: 'Balls that merge into one surface, found by marching cubes every frame: as glass with chromatic dispersion in a background of your choice, or painted and lit.',
           pl: 'Kule zlewające się w jedną powierzchnię, wyznaczaną co klatkę metodą marching cubes: jako szkło z dyspersją chromatyczną na wybranym tle albo kolorowe i oświetlone.',
         },
+        about: {
+          en: 'Each ball adds radius² / distance² to a field in space, and the surface is where the field equals 1, so two balls close together merge into one. Every frame the field is sampled on a grid and marching cubes turns it into triangles: each cell of the grid is cut according to which of its corners are inside. The normals come from the slope of the field, which makes the surface smooth. The glass is the dispersion shader of the thesis demos.',
+          pl: 'Każda kula dodaje promień² / odległość² do pola w przestrzeni, a powierzchnia jest tam, gdzie pole równa się 1, więc dwie bliskie kule zlewają się w jedną. Co klatkę pole jest próbkowane na siatce, a marching cubes zamienia je w trójkąty: każda komórka siatki jest przecinana zależnie od tego, które jej narożniki są w środku. Normalne pochodzą z nachylenia pola, dzięki czemu powierzchnia jest gładka. Szkło to shader dyspersji z dem pracy magisterskiej.',
+        },
       },
     ],
   },
@@ -129,6 +169,10 @@ const DEMO_GROUPS = [
           en: 'A box, a sphere, a cylinder, a vase and the surface of a function, each built from points.',
           pl: 'Prostopadłościan, kula, walec, wazon i powierzchnia funkcji, każde zbudowane z punktów.',
         },
+        about: {
+          en: 'My first program with OpenGL, from before triangles and light. The solids are points placed by their formulas, a sphere from two angles, a vase whose radius follows a cosine along its height, a surface z = f(x, y), and rings of lines through them. Their size and how dense the points are can be changed.',
+          pl: 'Mój pierwszy program w OpenGL, sprzed trójkątów i światła. Bryły to punkty rozmieszczone według wzorów, kula z dwóch kątów, wazon, którego promień zmienia się wzdłuż wysokości jak cosinus, powierzchnia z = f(x, y), i pierścienie linii przez nie. Można zmieniać ich rozmiar i gęstość punktów.',
+        },
       },
       {
         name: 'retro_002_snow',
@@ -136,6 +180,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'Snowflakes, each drifting its own way down.',
           pl: 'Płatki śniegu, z których każdy opada po swojemu.',
+        },
+        about: {
+          en: 'Every snowflake is a small Koch snowflake: a triangle whose sides are replaced, again and again, by four shorter segments with a spike in the middle. Each flake has its own size, speed, drift and spin. Today they are all instances of one shape, drawn in one call; in 2006 each was a list of glVertex calls, every frame.',
+          pl: 'Każdy płatek to mały płatek Kocha: trójkąt, którego boki są raz po raz zastępowane czterema krótszymi odcinkami z ostrzem pośrodku. Każdy płatek ma własny rozmiar, prędkość, dryf i obrót. Dziś wszystkie są instancjami jednego kształtu, rysowanymi jednym wywołaniem; w 2006 roku każdy był listą wywołań glVertex, co klatkę.',
         },
       },
       {
@@ -145,6 +193,10 @@ const DEMO_GROUPS = [
           en: 'The planets and their moons on tilted orbits, with orbit lines and motion blur.',
           pl: 'Planety i ich księżyce na nachylonych orbitach, z liniami orbit i rozmyciem ruchu.',
         },
+        about: {
+          en: 'Each body circles its parent on a tilted orbit, so the moons follow their planets: a hierarchy of transformations, as on the matrix stack of OpenGL 1.1. Sizes, distances and speeds are made up to look good, not to scale. Motion blur blends each frame into the ones before it.',
+          pl: 'Każde ciało krąży wokół swojego rodzica po nachylonej orbicie, więc księżyce podążają za planetami: hierarchia przekształceń, jak na stosie macierzy OpenGL 1.1. Rozmiary, odległości i prędkości są dobrane tak, by dobrze wyglądały, nie w skali. Rozmycie ruchu miesza każdą klatkę z poprzednimi.',
+        },
       },
       {
         name: 'retro_004_light_shadow',
@@ -152,6 +204,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'A lit sphere, cone, box and cylinder with smooth or flat shading and motion blur.',
           pl: 'Oświetlona kula, stożek, prostopadłościan i walec z cieniowaniem gładkim lub płaskim i rozmyciem ruchu.',
+        },
+        about: {
+          en: 'The solids are built triangle by triangle with a normal at each vertex, and lit by one light with a sharp highlight, per vertex, as OpenGL 1.1 did it. Flat shading gives each triangle one colour, taken from one of its vertices; smooth shading blends the colours of the vertices across the triangle.',
+          pl: 'Bryły są budowane trójkąt po trójkącie z normalną w każdym wierzchołku i oświetlane jednym światłem z ostrym odblaskiem, per wierzchołek, tak jak robił to OpenGL 1.1. Cieniowanie płaskie daje każdemu trójkątowi jeden kolor, wzięty z jednego z jego wierzchołków; gładkie miesza kolory wierzchołków na całym trójkącie.',
         },
       },
       {
@@ -161,6 +217,10 @@ const DEMO_GROUPS = [
           en: 'Snow of Koch fractal flakes with fog, light and motion blur, and the flake itself to reshape.',
           pl: 'Śnieg z płatków fraktala Kocha z mgłą, światłem i rozmyciem ruchu oraz sam płatek do przekształcania.',
         },
+        about: {
+          en: 'The Koch snowflake up close: start with a polygon, replace the middle third of each side with two sides of a smaller triangle, and repeat. The number of steps, the corners of the starting polygon and random spikes change its shape. Behind it falls the snow, with light and linear fog, as glFog did it.',
+          pl: 'Płatek Kocha z bliska: zaczynamy od wielokąta, środkową jedną trzecią każdego boku zastępujemy dwoma bokami mniejszego trójkąta i powtarzamy. Liczba kroków, liczba narożników wielokąta i losowe ostrza zmieniają jego kształt. Za nim pada śnieg, ze światłem i liniową mgłą, jak robił to glFog.',
+        },
       },
       {
         name: 'retro_005_anaglyph',
@@ -168,6 +228,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'The same scene in red and green 3D for anaglyph glasses.',
           pl: 'Ta sama scena w czerwono-zielonym 3D dla okularów anaglifowych.',
+        },
+        about: {
+          en: 'The scene is drawn twice, from two eye positions a little apart: once only into the red channel and once only into the green one. Through red and green glasses each eye sees only its own picture, and the brain puts the two together into depth.',
+          pl: 'Scena jest rysowana dwa razy, z dwóch lekko przesuniętych pozycji oczu: raz tylko do kanału czerwonego, raz tylko do zielonego. Przez czerwono-zielone okulary każde oko widzi tylko swój obraz, a mózg składa je w głębię.',
         },
       },
       {
@@ -177,6 +241,10 @@ const DEMO_GROUPS = [
           en: 'Fourteen STL models to turn around, filled or as a wireframe.',
           pl: 'Czternaście modeli STL do obracania, wypełnionych albo jako siatka.',
         },
+        about: {
+          en: 'A binary STL file is a list of triangles, each with a normal and three corners: the format of 3D printers. The viewer checks the size of the file before reading it, scales the model to fit the view and draws it lit, filled or as a wireframe. In the browser a model is downloaded only when it is chosen.',
+          pl: 'Binarny plik STL to lista trójkątów, każdy z normalną i trzema narożnikami: format drukarek 3D. Przeglądarka sprawdza rozmiar pliku przed odczytem, skaluje model do widoku i rysuje go oświetlonego, wypełnionego albo jako siatkę. W przeglądarce internetowej model jest pobierany dopiero, gdy zostanie wybrany.',
+        },
       },
       {
         name: 'retro_008_motion_blur',
@@ -184,6 +252,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'A spinning block of 512 cubes, each frame blended into the ones before it.',
           pl: 'Wirujący blok 512 sześcianów; każda klatka miesza się z poprzednimi.',
+        },
+        about: {
+          en: 'In 2006 this was the accumulation buffer of OpenGL. Now each new frame is blended into a half float texture that keeps the history, and the weight of the new frame decides how long the trail is; [ and ] change it. The 512 cubes are instances of one cube, drawn in one call.',
+          pl: 'W 2006 roku był to bufor akumulacji OpenGL. Teraz każda nowa klatka jest mieszana z teksturą typu half float, która przechowuje historię, a waga nowej klatki decyduje o długości smugi; zmieniają ją [ i ]. 512 sześcianów to instancje jednego sześcianu, rysowane jednym wywołaniem.',
         },
       },
     ],
@@ -227,11 +299,19 @@ const DEMO_GROUPS = [
           en: 'A textured raycaster with distance and orientation shading and an overlay map.',
           pl: 'Teksturowany raycaster z cieniowaniem zależnym od odległości i orientacji ścian oraz nakładaną mapą.',
         },
+        about: {
+          en: 'The world is a flat grid of walls. For every column of the screen a ray goes out from the player at its angle in the field of view until it hits a wall. The distance, measured along the direction of view so that walls do not bulge, gives the height of that column of wall, and the place where the ray hit gives the column of the texture. Nothing here is 3D: it is 2D geometry, one ray per column of pixels.',
+          pl: 'Świat to płaska siatka ścian. Dla każdej kolumny ekranu z pozycji gracza wychodzi promień pod swoim kątem w polu widzenia, aż trafi w ścianę. Odległość, mierzona wzdłuż kierunku patrzenia, żeby ściany się nie wybrzuszały, daje wysokość tej kolumny ściany, a miejsce trafienia daje kolumnę tekstury. Nie ma tu 3D: to geometria 2D, jeden promień na kolumnę pikseli.',
+        },
       },
       {
         name: 'wolf_sprite_voxelizer',
         title: { en: 'Sprite voxelizer', pl: 'Wokselizator sprite\'ów' },
         text: { en: '2D sprites turned into 3D voxel models.', pl: 'Sprite\'y 2D zamienione w wokselowe modele 3D.' },
+        about: {
+          en: 'A sprite is a flat 64 x 64 picture. The voxelizer pushes it through a block of 64 x 64 x 64 voxels from the front and the back, then the same picture seen from the sides carves away what it does not cover. Every voxel that is left becomes a small cube with the colour of its pixel, all in one mesh.',
+          pl: 'Sprite to płaski obrazek 64 x 64. Wokselizator przepycha go przez blok 64 x 64 x 64 wokseli od przodu i od tyłu, a potem ten sam obrazek widziany z boków wycina to, czego nie zakrywa. Każdy pozostały woksel staje się małym sześcianem w kolorze swojego piksela, wszystkie w jednej siatce.',
+        },
       },
       {
         name: 'wolf_vswap_file_viewer',
@@ -240,6 +320,10 @@ const DEMO_GROUPS = [
           en: 'The wall textures and the sprites the raycaster draws with, one by one.',
           pl: 'Tekstury ścian i sprite\'y, którymi rysuje raycaster, jedna po drugiej.',
         },
+        about: {
+          en: 'VSWAP is the file in which Wolfenstein 3D kept its pictures: 64 x 64 wall textures stored column by column and sprites stored as runs of columns, in a palette of 256 colours. The viewer decodes them one at a time. The file here has the same format, filled with pictures that a script of mine generates.',
+          pl: 'VSWAP to plik, w którym Wolfenstein 3D trzymał grafikę: tekstury ścian 64 x 64 zapisane kolumna po kolumnie i sprite\'y zapisane jako odcinki kolumn, w palecie 256 kolorów. Przeglądarka dekoduje je po kolei. Plik tutaj ma ten sam format, wypełniony obrazkami generowanymi przez mój skrypt.',
+        },
       },
       {
         name: 'wolf_geometry_test',
@@ -247,6 +331,10 @@ const DEMO_GROUPS = [
         text: {
           en: 'A map from above that marks the walls a ray from the player looks at and the ones it hits: a test of the search order of the raycaster.',
           pl: 'Mapa z góry z zaznaczonymi ścianami, które sprawdza promień wypuszczony przez gracza, i tymi, w które trafia: test kolejności przeszukiwania w raycasterze.',
+        },
+        about: {
+          en: 'To find the wall a ray hits, the raycaster checks the blocks of the map in ever larger L-shaped rings around the player, on the side the ray points to, and stops at the first ring with a hit. Seen from above, this shows which blocks a ray from the player checks and which wall it hits, so the order of the search can be checked and made shorter.',
+          pl: 'Żeby znaleźć ścianę, w którą trafia promień, raycaster sprawdza bloki mapy w coraz większych pierścieniach w kształcie litery L wokół gracza, po stronie, w którą leci promień, i kończy na pierwszym pierścieniu z trafieniem. Widok z góry pokazuje, które bloki sprawdza promień wypuszczony przez gracza i w którą ścianę trafia, więc kolejność przeszukiwania można sprawdzić i skrócić.',
         },
       },
     ],
@@ -270,6 +358,10 @@ const DEMO_GROUPS = [
             'Tab changes the method, 1 to 4 the speed, P lets you play against it.',
           pl: 'Paletka Ponga, która sama uczy się grać: metodą Q-learning albo neuroewolucji. Przyciski są na obrazie; ' +
             'Tab zmienia metodę, 1 do 4 prędkość, P pozwala zagrać przeciw niej.',
+        },
+        about: {
+          en: 'Q-learning turns the game into a small state (where the ball is and where it goes, relative to the paddle) and keeps a table of how good each move turned out in each state: a hit is rewarded, a miss punished, and the table is updated after every step. Neuroevolution lets 25 small neural networks play at once; the best are kept and copied, with small random changes, into the next generation. The chart shows how many times the paddle hits each ball as it learns.',
+          pl: 'Q-learning zamienia grę w mały stan (gdzie jest piłka i dokąd leci, względem paletki) i prowadzi tabelę, jak dobry okazał się każdy ruch w każdym stanie: trafienie jest nagradzane, pudło karane, a tabela aktualizowana po każdym kroku. Neuroewolucja pozwala grać jednocześnie 25 małym sieciom neuronowym; najlepsze są zachowywane i kopiowane, z drobnymi losowymi zmianami, do następnego pokolenia. Wykres pokazuje, ile razy paletka odbija każdą piłkę w miarę nauki.',
         },
       },
     ],
