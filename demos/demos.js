@@ -189,10 +189,14 @@ const DEMO_GROUPS = [
     id: 'games2010',
     title: { en: 'Games (2010)', pl: 'Gry (2010)' },
     intro: {
-      en: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and animation library. ' +
-        'The engine and the animations are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
-      pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i biblioteką animacji. ' +
-        'Silnik i animacje to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
+      en: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and my own animation library, tweener. ' +
+        'Every move of a piece is a tween: tweener changes the position over time with one of 31 easing functions ' +
+        '(quadratic to quintic, sine, exponential, circular, elastic, back and bounce, each in, out and in-out), ' +
+        'with delays and a callback at the end. The engine and tweener are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
+      pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i moją własną biblioteką animacji, tweener. ' +
+        'Każdy ruch figury to tween: tweener zmienia pozycję w czasie według jednej z 31 funkcji wygładzania (easing) ' +
+        '(od kwadratowej do piątego stopnia, sinusoidalna, wykładnicza, kołowa, sprężysta, z odbiciem wstecz i ze sprężynowaniem, każda w wersji in, out i in-out), ' +
+        'z opóźnieniem i funkcją wywoływaną na końcu. Silnik i tweener to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/real_chess',
     demos: [
@@ -200,8 +204,22 @@ const DEMO_GROUPS = [
         name: 'real_chess',
         title: { en: 'RealChess', pl: 'RealChess' },
         text: {
-          en: 'Chess against the computer, the computer against itself, or two players, with animated moves.',
-          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z animowanymi ruchami.',
+          en: 'Chess against the computer, the computer against itself, or two players, with the moves animated by tweener. ' +
+            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw, and the computer avoids repeating a position.',
+          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z ruchami animowanymi przez tweener. ' +
+            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem, a komputer unika powtarzania pozycji.',
+        },
+      },
+      {
+        name: 'tweener_demo',
+        title: { en: 'Tweener', pl: 'Tweener' },
+        text: {
+          en: 'The animation library of RealChess on its own. Curves: each of the 31 easings animates a value while a linear tween moves the time axis, ' +
+            'and the plot is drawn from what the library writes, frame by frame. Point: tap to send a point there with the chosen easing, ' +
+            'next to the same trip done linearly. Source: sandbox/tweener.',
+          pl: 'Biblioteka animacji z RealChess osobno. Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; ' +
+            'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
+            'obok tej samej drogi pokonanej liniowo. Kod: sandbox/tweener.',
         },
       },
     ],
@@ -368,6 +386,14 @@ const CONTROL_NAMES_PL = {
   'Shark': 'Rekin',
   // RealChess
   'New game': 'Nowa gra',
+  // Tweener
+  'View': 'Widok',
+  'Curves': 'Krzywe',
+  'Point': 'Punkt',
+  'Easing': 'Funkcja',
+  'Duration (s)': 'Czas trwania (s)',
+  'Compare with LINEAR': 'Porównaj z LINEAR',
+  'Send the point there (Point view)': 'Wyślij tam punkt (widok Punkt)',
   // Raycaster and voxels
   'Textures': 'Tekstury',
   'Darker with distance': 'Ciemniej z odległością',
