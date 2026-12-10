@@ -3,124 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marek Kijo · C++ and graphics engineer</title>
-  <meta name="description" content="Marek Kijo, staff software engineer in Munich: C++, real-time 3D graphics and visualization for autonomous vehicles. Graphics demos running in the browser.">
-  <link rel="stylesheet" href="demos/style.css">
-  <style>
-    .hero { padding-top: 72px; padding-bottom: 8px; }
-    .hero h1 { font-size: 52px; letter-spacing: -0.5px; margin: 0; }
-    .hero .role { font-size: 20px; color: var(--accent); margin: 6px 0 2px; }
-    .hero .where { color: var(--muted); margin: 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .links a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 14px; }
-    .links a.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); font-weight: 600; }
-    .links a:hover { text-decoration: none; border-color: var(--accent); }
-    section p { max-width: 780px; }
-    .skills { display: grid; grid-template-columns: 180px 1fr; gap: 6px 18px; margin-top: 14px; font-size: 15px; }
-    .skills dt { color: var(--muted); }
-    .skills dd { margin: 0; }
-    .job { border-left: 2px solid var(--line); padding: 2px 0 14px 18px; margin-top: 14px; }
-    .job h3 { margin: 0; font-size: 17px; }
-    .job .meta { color: var(--muted); font-size: 14px; }
-    .job p { margin: 6px 0 0; font-size: 15px; }
-    .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
-    .video { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: var(--text); }
-    .video:hover { border-color: var(--accent); text-decoration: none; }
-    .video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; }
-    .video span { display: block; padding: 10px 14px; font-size: 15px; }
-    @media (max-width: 600px) { .hero h1 { font-size: 38px; } .skills { grid-template-columns: 1fr; } .skills dt { margin-top: 8px; } }
-  </style>
+  <title>Marek Kijo · C++ and real-time graphics engineer</title>
+  <meta name="description" content="Marek Kijo, staff software engineer in Munich: C++, real-time 3D graphics and visualization for autonomous driving. Graphics demos running in the browser.">
+  <meta name="color-scheme" content="dark">
+  <link rel="alternate" hreflang="en" href="https://marekkijo.github.io/?lang=en">
+  <link rel="alternate" hreflang="pl" href="https://marekkijo.github.io/?lang=pl">
+  <link rel="stylesheet" href="assets/cv.css">
+  <script src="assets/i18n.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <h1>Marek Kijo</h1>
-    <p class="role">Staff Software Engineer · C++ and real-time graphics</p>
-    <p class="where">Munich, Germany</p>
-    <div class="links">
-      <a class="primary" href="demos/">Graphics demos</a>
-      <a href="https://github.com/marekkijo">GitHub</a>
-      <a href="https://www.youtube.com/user/marekkijo/videos">YouTube</a>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">Marek Kijo</a>
+      <nav>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Staff Software Engineer</p>
+      <h1>Marek Kijo<br><span data-i18n="hero.title">C++ and real-time graphics</span></h1>
+      <p class="summary" data-i18n="hero.summary">Over 17 years of C++, mostly around real-time 3D: GPU drivers and WebGL at Samsung, map rendering at TomTom, and visualization, simulation and tooling for autonomous driving at Audi's AID, Argo AI and CARIAD. Lately a lot of it runs in the browser through WebAssembly.</p>
+      <p class="where" data-i18n="hero.where">Munich, Germany</p>
+      <div class="cta">
+        <a class="btn primary" href="demos/" data-i18n="hero.demos">Graphics demos</a>
+        <a class="btn" href="https://github.com/marekkijo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.youtube.com/user/marekkijo/videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15.67 4.13a2 2 0 00-1.41-1.42C13.01 2.38 8 2.38 8 2.38s-5.01 0-6.26.33A2 2 0 00.33 4.13 21 21 0 000 8a21 21 0 00.33 3.87 2 2 0 001.41 1.42c1.25.33 6.26.33 6.26.33s5.01 0 6.26-.33a2 2 0 001.41-1.42A21 21 0 0016 8a21 21 0 00-.33-3.87zM6.4 10.4V5.6L10.56 8 6.4 10.4z"/></svg>YouTube</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>17+</b><span data-i18n="stats.cpp">years of C++</span></div>
+        <div class="stat"><b>2013</b><span data-i18n="stats.graphics">graphics full time since</span></div>
+        <div class="stat"><b>7</b><span data-i18n="stats.ad">years in autonomous driving</span></div>
+        <div class="stat"><b>20</b><span data-i18n="stats.demos">demos running in the browser</span></div>
+      </div>
     </div>
   </header>
 
   <main>
-    <section>
-      <h2>About</h2>
-      <p>I have been writing C++ for over 17 years, mostly around real-time 3D: GPU drivers and WebGL at Samsung, map rendering at TomTom, and visualization and simulation tools for autonomous driving at Audi's AID, Argo AI and CARIAD. Lately a lot of it runs in the browser through WebAssembly.</p>
-      <p>Graphics has been a hobby since long before it was a job. The <a href="demos/">demos page</a> has the GPU effects from my master's thesis and small OpenGL programs from 2006, ported so they run right here.</p>
+    <section id="experience">
+      <div class="wrap">
+        <h2 data-i18n="h.experience">Experience</h2>
+        <ol class="timeline">
+          <li class="job current">
+            <header><h3>Staff Software Engineer</h3><span class="company">CARIAD (Volkswagen Group)</span><span class="meta" data-i18n="job.cariad2.meta">Munich · 2022 – present</span></header>
+            <ul data-i18n="job.cariad2.body">
+              <li>Visualization and simulation for autonomous driving.</li>
+              <li>Remote rendering streamed to the browser over WebRTC.</li>
+              <li>Lanelet2 HD map viewer and editor in the browser (Dear ImGui, Magnum, WebAssembly).</li>
+              <li>Unity editor for ASAM OpenSCENARIO DSL scenarios.</li>
+              <li>Implemented and developed a VS Code extension for working with simulation scenarios written in a DSL.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <header><h3>Senior Visualization Software Engineer</h3><span class="company">Argo AI</span><span class="meta" data-i18n="job.argo.meta">Munich · 2022</span></header>
+            <ul data-i18n="job.argo.body">
+              <li>Diagnostics visualization for the self-driving stack in C++, Dear ImGui and Magnum.</li>
+              <li>Led its move to the browser with WebAssembly and WebRTC.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <header><h3>Software Technical Lead</h3><span class="company">CARIAD (Volkswagen Group)</span><span class="meta" data-i18n="job.cariad1.meta">Munich · 2020 – 2021</span></header>
+            <ul data-i18n="job.cariad1.body">
+              <li>HD map data transport and storage for driver assistance.</li>
+              <li>A Protocol Buffers based transport layer and a hybrid storage for fast map access.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <header><h3>Senior Software Engineer</h3><span class="company">Autonomous Intelligent Driving (Audi)</span><span class="meta" data-i18n="job.aid.meta">Munich · 2019 – 2020</span></header>
+            <ul data-i18n="job.aid.body">
+              <li>The map model of the self-driving stack: versioned binary serialization.</li>
+              <li>Localization feature tools and the map pipeline.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <header><h3>Senior Visualization Software Engineer</h3><span class="company">TomTom</span><span class="meta" data-i18n="job.tomtom.meta">Lodz · 2016 – 2019</span></header>
+            <ul data-i18n="job.tomtom.body">
+              <li>Cross-platform map rendering in C++ and OpenGL ES 3.0 for Android, iOS and desktop.</li>
+              <li>A cloud service composing map tiles on the fly.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <header><h3>Senior Graphics Software Engineer</h3><span class="company">Samsung R&amp;D</span><span class="meta" data-i18n="job.samsung.meta">Lodz · 2013 – 2016</span></header>
+            <ul data-i18n="job.samsung.body">
+              <li>OpenGL ES 3.x in a GPU simulator and user-mode driver.</li>
+              <li>GPU performance counters.</li>
+              <li>WebGL 2.0 features in WebKit.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <header><h3 data-i18n="job.earlier.title">Earlier</h3><span class="meta" data-i18n="job.earlier.meta">Lodz · 2010 – 2013</span></header>
+            <ul data-i18n="job.earlier.body">
+              <li>ACCESS Europe: team leader, DLNA multimedia for car infotainment.</li>
+              <li>Fluid-Desk: C++ and .NET production tooling.</li>
+              <li>Comarch: mobile messaging and test automation.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt><dd>C++17 (multithreading, object-oriented design), Python, C#</dd>
-        <dt>Graphics and GPU</dt><dd>OpenGL, OpenGL ES, WebGL, real-time rendering, GPU profiling and optimisation</dd>
-        <dt>UI and visualization</dt><dd>Dear ImGui, Magnum, Unity, Qt</dd>
-        <dt>Web and streaming</dt><dd>WebAssembly / Emscripten, WebRTC, FFmpeg</dd>
-        <dt>Data and maps</dt><dd>Protocol Buffers, HD maps (Lanelet2, raster and vector tiles), ASAM OpenSCENARIO DSL</dd>
-        <dt>Build and tooling</dt><dd>CMake, Bazel, Conan, vcpkg, GoogleTest, GDB, Git</dd>
-        <dt>Platforms</dt><dd>Linux, macOS, Windows, Android, iOS, the browser</dd>
-      </dl>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-      <div class="job">
-        <h3>Staff Software Engineer · CARIAD (Volkswagen Group)</h3>
-        <div class="meta">Munich · 2022 – present</div>
-        <p>Visualization and simulation for autonomous driving: remote rendering streamed over WebRTC, a Lanelet2 HD map viewer and editor in the browser (ImGui, Magnum, WebAssembly), and a Unity editor for OpenSCENARIO DSL scenarios.</p>
-      </div>
-      <div class="job">
-        <h3>Senior Visualization Software Engineer · Argo AI</h3>
-        <div class="meta">Munich · 2022</div>
-        <p>Diagnostics visualization for the self-driving stack in C++, ImGui and Magnum; led its move to the browser with WebAssembly and WebRTC.</p>
-      </div>
-      <div class="job">
-        <h3>Software Technical Lead · CARIAD (Volkswagen Group)</h3>
-        <div class="meta">Munich · 2020 – 2021</div>
-        <p>HD map data transport and storage for driver assistance: a Protocol Buffers based transport layer and a hybrid storage for fast map access.</p>
-      </div>
-      <div class="job">
-        <h3>Senior Software Engineer · Autonomous Intelligent Driving (Audi)</h3>
-        <div class="meta">Munich · 2019 – 2020</div>
-        <p>The map model of the self-driving stack: versioned binary serialization, localization feature tools and the map pipeline.</p>
-      </div>
-      <div class="job">
-        <h3>Senior Visualization Software Engineer · TomTom</h3>
-        <div class="meta">Lodz · 2016 – 2019</div>
-        <p>Cross-platform map rendering in C++ and OpenGL ES 3.0 for Android, iOS and desktop, and a cloud service composing map tiles on the fly.</p>
-      </div>
-      <div class="job">
-        <h3>Senior Graphics Software Engineer · Samsung R&amp;D</h3>
-        <div class="meta">Lodz · 2013 – 2016</div>
-        <p>OpenGL ES 3.x in a GPU simulator and user-mode driver, GPU performance counters, and WebGL 2.0 features in WebKit.</p>
-      </div>
-      <div class="job">
-        <h3>Earlier</h3>
-        <div class="meta">Lodz · 2010 – 2013</div>
-        <p>ACCESS Europe (team leader, DLNA multimedia for car infotainment), Fluid-Desk (C++ and .NET production tooling), Comarch (mobile messaging and test automation).</p>
+    <section id="skills">
+      <div class="wrap">
+        <h2 data-i18n="h.skills">Skills</h2>
+        <div class="skills">
+          <div class="skill"><h3 data-i18n="sk.lang">Languages</h3><div class="chips"><span>C++17</span><span data-i18n="sk.mt">Multithreading</span><span data-i18n="sk.ood">Object-oriented design</span><span>Python</span><span>C#</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.gpu">Graphics and GPU</h3><div class="chips"><span>OpenGL</span><span>OpenGL ES</span><span>WebGL</span><span data-i18n="sk.rt">Real-time rendering</span><span data-i18n="sk.prof">GPU profiling and optimization</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.ui">UI and visualization</h3><div class="chips"><span>Dear ImGui</span><span>Magnum</span><span>Unity</span><span>Qt</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.web">Web and streaming</h3><div class="chips"><span>WebAssembly</span><span>Emscripten</span><span>WebRTC</span><span>FFmpeg</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.maps">Data, maps and scenarios</h3><div class="chips"><span>Protocol Buffers</span><span>Lanelet2</span><span data-i18n="sk.tiles">Raster and vector tiles</span><span>ASAM OpenSCENARIO DSL</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.tools">Build and tooling</h3><div class="chips"><span>CMake</span><span>Bazel</span><span>Conan</span><span>vcpkg</span><span>GoogleTest</span><span>GDB</span><span>Git</span><span data-i18n="sk.vscode">VS Code extensions</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.platforms">Platforms</h3><div class="chips"><span>Linux</span><span>macOS</span><span>Windows</span><span>Android</span><span>iOS</span><span data-i18n="sk.browser">The browser</span></div></div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Education</h2>
-      <p>MSc in Applied Informatics, University of Lodz, 2009. Thesis: <em>Programming the Graphics Processing Unit for Advanced Visual Effects</em> (C++, OpenGL, nVidia Cg). The demos from it are <a href="demos/">here</a>.</p>
+    <section id="projects">
+      <div class="wrap">
+        <h2 data-i18n="h.projects">Projects</h2>
+        <div class="cards">
+          <a class="card feature" href="demos/">
+            <div class="body">
+              <h3 data-i18n="pr.demos.title">Graphics demos in the browser</h3>
+              <p data-i18n="pr.demos.text">Graphics has been a hobby since long before it was a job. GPU effects from my master's thesis, OpenGL programs from 2006, a chess game from 2010 and a raycaster, all ported to WebAssembly so they run right here.</p>
+            </div>
+          </a>
+          <a class="card" href="demos/play.html?d=wolf_raycaster">
+            <div class="body">
+              <h3 data-i18n="pr.ray.title">Raycaster</h3>
+              <p data-i18n="pr.ray.text">A raycaster in the style of early 1990s shooters, written from scratch in C++.</p>
+            </div>
+          </a>
+          <a class="card" href="demos/play.html?d=real_chess">
+            <div class="body">
+              <h3>RealChess</h3>
+              <p data-i18n="pr.chess.text">Chess from 2010 with my own engine and animation library.</p>
+            </div>
+          </a>
+          <a class="card" href="https://github.com/marekkijo/sandbox">
+            <div class="body">
+              <h3>sandbox</h3>
+              <p data-i18n="pr.sandbox.text">The C++ source of all the demos, built for desktop and WebAssembly with CMake and vcpkg.</p>
+            </div>
+          </a>
+        </div>
+
+        <h3 class="more-title" id="videos" data-i18n="pr.videos">Older graphics and simulation projects on YouTube</h3>
+        <div class="cards" id="video-grid"></div>
+      </div>
     </section>
 
-    <section>
-      <h2>Videos</h2>
-      <p class="intro">Older graphics and simulation projects on YouTube.</p>
-      <div class="videos" id="videos"></div>
-    </section>
-
-    <section>
-      <h2>More</h2>
-      <p><a href="demos/play.html?d=wolf_raycaster">Raycaster</a>: a raycaster in the style of early 1990s shooters, running in the browser.</p>
-      <p class="intro">Away from the keyboard: photography, the demoscene, hardware performance and retro handhelds.</p>
+    <section id="education">
+      <div class="wrap">
+        <h2 data-i18n="h.education">Education</h2>
+        <div class="edu">
+          <h3 data-i18n="edu.degree">MSc in Applied Informatics · University of Lodz · 2009</h3>
+          <p data-i18n="edu.thesis">Thesis: <em>Programming the Graphics Processing Unit for Advanced Visual Effects</em> (C++, OpenGL, nVidia Cg). The demos from it <a href="demos/">run in the browser</a>.</p>
+        </div>
+        <p class="more-title" data-i18n="edu.hobbies">Away from the keyboard: photography, the demoscene, hardware performance and retro handhelds.</p>
+      </div>
     </section>
   </main>
 
-  <footer>Marek Kijo · <a href="https://github.com/marekkijo/sandbox">Source of the demos</a></footer>
+  <footer>
+    <div class="wrap">
+      <span>© Marek Kijo</span>
+      <a href="https://github.com/marekkijo/sandbox" data-i18n="footer.source">Source of the demos</a>
+    </div>
+  </footer>
 
   <script>
     const VIDEOS = [
@@ -132,14 +190,15 @@
       ['2GSG4ZeNZnM', 'Cloud simulation'],
       ['L7lmUd2WyWg', 'Travelling salesman with a neural network'],
     ];
-    const grid = document.getElementById('videos');
+    const grid = document.getElementById('video-grid');
     for (const [id, title] of VIDEOS) {
       const a = document.createElement('a');
-      a.className = 'video';
+      a.className = 'card';
       a.href = `https://www.youtube.com/watch?v=${id}`;
-      a.innerHTML = '<img loading="lazy" alt=""><span></span>';
+      a.innerHTML = '<img loading="lazy" alt=""><div class="body"><h3></h3></div>';
       a.querySelector('img').src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-      a.querySelector('span').textContent = title;
+      a.querySelector('h3').textContent = title;
+      a.querySelector('h3').dataset.i18n = 'video.' + id;
       grid.appendChild(a);
     }
   </script>
