@@ -36,6 +36,17 @@ const DEMO_GROUPS = [
       ['retro_008_motion_blur', 'Motion blur', 'A spinning wireframe cube made of cubes, blurred through the accumulation buffer.', ''],
     ],
   },
+  {
+    id: 'wolf',
+    title: 'Raycaster and voxels (2023 to 2025)',
+    intro: 'A raycaster in the style of early 1990s shooters, written from scratch in C++ on SDL3. ' +
+      'It reads the Wolfenstein 3D file formats, here filled with walls, sprites and maps that a script of mine generates.',
+    source: 'https://github.com/marekkijo/sandbox/tree/main/wolf',
+    demos: [
+      ['wolf_raycaster', 'Raycaster', 'A textured raycaster with distance and orientation shading and an overlay map.', 'Arrows / WASD: move, M: map, O: rotate map, T: textures, G / L: shading, N: no clipping, [ / ]: number of rays, - / =: pixel size'],
+      ['wolf_sprite_voxelizer', 'Sprite voxelizer', '2D sprites turned into 3D voxel models.', 'Left mouse button rotates, wheel zooms, right button: next sprite'],
+    ],
+  },
 ];
 
 function findDemo(id) {
