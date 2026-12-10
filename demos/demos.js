@@ -91,8 +91,8 @@ const DEMO_GROUPS = [
         name: 'msc_depth_of_field',
         title: { en: 'Depth of field', pl: 'Głębia ostrości' },
         text: {
-          en: 'A separable blur whose width follows the distance from the focal plane, in one of three scenes.',
-          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w jednej z trzech scen.',
+          en: 'A separable blur whose width follows the distance from the focal plane, in four scenes inside a cube map they reflect.',
+          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w czterech scenach wewnątrz odbijanej przez nie mapy sześciennej.',
         },
         about: {
           en: 'As through a camera lens, only what is at the focal distance is sharp. The scene shader writes the distance of each pixel from the focal plane into the alpha channel. Then a blur runs several times, horizontally and then vertically (separable, so much cheaper than a 2D blur), and its width at each pixel follows that distance. Two framebuffers take turns as the source and the target of each pass.',
@@ -580,6 +580,9 @@ const CONTROL_NAMES_PL = {
   'Cube of cubes': 'Sześcian z sześcianów',
   'Avenue of spheres': 'Aleja kul',
   'Spiral of rings': 'Spirala pierścieni',
+  'Colonnade': 'Kolumnada',
+  'Environment map': 'Mapa otoczenia',
+  'Reflections': 'Odbicia',
   // Metaballs
   'Material': 'Materiał',
   'Glass': 'Szkło',
