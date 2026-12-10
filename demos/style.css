@@ -61,10 +61,20 @@ body.playing .hero .eyebrow, body.playing .hero .summary { display: none; }
 body.playing .hero h1 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); font-weight: 600; }
 
 /* Gallery */
-.group { padding: 44px 0 0; }
+.group { padding: 44px 0 0; scroll-margin-top: 24px; }
 .group h2 { font-size: 22px; letter-spacing: -.3px; margin: 0 0 6px; }
 .group .intro { color: var(--muted); max-width: 820px; margin: 0 0 20px; font-size: 15px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+/* A group with one demo: the card beside its description instead of under it. */
+@media (min-width: 761px) {
+  .group.single {
+    display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "card title" "card intro"; column-gap: 28px;
+  }
+  .group.single h2 { grid-area: title; margin-top: 6px; }
+  .group.single .intro { grid-area: intro; margin-bottom: 0; }
+  .group.single .cards { grid-area: card; display: block; }
+}
 .card {
   display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; color: var(--text); transition: border-color .15s, transform .15s;

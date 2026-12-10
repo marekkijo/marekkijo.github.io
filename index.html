@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="alternate" hreflang="en" href="https://marekkijo.github.io/?lang=en">
   <link rel="alternate" hreflang="pl" href="https://marekkijo.github.io/?lang=pl">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1115'/%3E%3Cpath d='M16 5l9.5 5.5v11L16 27l-9.5-5.500v-11z' fill='none' stroke='%237cb7ff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6.500 10.500L16 16l9.500-5.500M16 16v11' fill='none' stroke='%23b48cff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/cv.css">
   <script src="assets/i18n.js" defer></script>
 </head>
@@ -44,7 +45,7 @@
         <div class="stat"><b>17+</b><span data-i18n="stats.cpp">years of C++</span></div>
         <div class="stat"><b>2013</b><span data-i18n="stats.graphics">graphics full time since</span></div>
         <div class="stat"><b>7</b><span data-i18n="stats.ad">years in autonomous driving</span></div>
-        <div class="stat"><b>20</b><span data-i18n="stats.demos">demos running in the browser</span></div>
+        <div class="stat"><b id="demo-count">30</b><span data-i18n="stats.demos">demos running in the browser</span></div>
       </div>
     </div>
   </header>
@@ -116,13 +117,14 @@
       <div class="wrap">
         <h2 data-i18n="h.skills">Skills</h2>
         <div class="skills">
-          <div class="skill"><h3 data-i18n="sk.lang">Languages</h3><div class="chips"><span>C++17</span><span data-i18n="sk.mt">Multithreading</span><span data-i18n="sk.ood">Object-oriented design</span><span>Python</span><span>C#</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.lang">Programming languages</h3><div class="chips"><span>C++17</span><span data-i18n="sk.mt">Multithreading</span><span data-i18n="sk.ood">Object-oriented design</span><span>Python</span><span>C#</span></div></div>
           <div class="skill"><h3 data-i18n="sk.gpu">Graphics and GPU</h3><div class="chips"><span>OpenGL</span><span>OpenGL ES</span><span>WebGL</span><span data-i18n="sk.rt">Real-time rendering</span><span data-i18n="sk.prof">GPU profiling and optimization</span></div></div>
           <div class="skill"><h3 data-i18n="sk.ui">UI and visualization</h3><div class="chips"><span>Dear ImGui</span><span>Magnum</span><span>Unity</span><span>Qt</span></div></div>
           <div class="skill"><h3 data-i18n="sk.web">Web and streaming</h3><div class="chips"><span>WebAssembly</span><span>Emscripten</span><span>WebRTC</span><span>FFmpeg</span></div></div>
           <div class="skill"><h3 data-i18n="sk.maps">Data, maps and scenarios</h3><div class="chips"><span>Protocol Buffers</span><span>Lanelet2</span><span data-i18n="sk.tiles">Raster and vector tiles</span><span>ASAM OpenSCENARIO DSL</span></div></div>
           <div class="skill"><h3 data-i18n="sk.tools">Build and tooling</h3><div class="chips"><span>CMake</span><span>Bazel</span><span>Conan</span><span>vcpkg</span><span>GoogleTest</span><span>GDB</span><span>Git</span><span data-i18n="sk.vscode">VS Code extensions</span></div></div>
           <div class="skill"><h3 data-i18n="sk.platforms">Platforms</h3><div class="chips"><span>Linux</span><span>macOS</span><span>Windows</span><span>Android</span><span>iOS</span><span data-i18n="sk.browser">The browser</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.spoken">Spoken languages</h3><div class="chips"><span data-i18n="sk.polish">Polish (native)</span><span data-i18n="sk.english">English (working proficiency)</span><span data-i18n="sk.german">German (basic)</span></div></div>
         </div>
       </div>
     </section>
@@ -130,40 +132,20 @@
     <section id="projects">
       <div class="wrap">
         <h2 data-i18n="h.projects">Projects</h2>
-        <div class="cards">
-          <a class="card feature" href="demos/">
-            <div class="body">
-              <h3 data-i18n="pr.demos.title">Graphics demos in the browser</h3>
-              <p data-i18n="pr.demos.text">Graphics has been a hobby since long before it was a job. GPU effects from my master's thesis, OpenGL programs from 2006, a chess game from 2010 and a raycaster, all ported to WebAssembly so they run right here.</p>
-            </div>
-          </a>
-          <a class="card" href="demos/play.html?d=wolf_raycaster">
-            <div class="body">
-              <h3 data-i18n="pr.ray.title">Raycaster</h3>
-              <p data-i18n="pr.ray.text">A raycaster in the style of early 1990s shooters, written from scratch in C++.</p>
-            </div>
-          </a>
-          <a class="card" href="demos/play.html?d=real_chess">
-            <div class="body">
-              <h3>RealChess</h3>
-              <p data-i18n="pr.chess.text">Chess from 2010 with my own engine and animation library.</p>
-            </div>
-          </a>
-          <a class="card" href="archive/">
-            <div class="body">
-              <h3 data-i18n="pr.archive.title">Archive</h3>
-              <p data-i18n="pr.archive.text">Videos of my programs, 3ds Max renders from 2002, Half-Life maps and my web page from 2005.</p>
-            </div>
-          </a>
-          <a class="card" href="https://github.com/marekkijo/sandbox">
-            <div class="body">
-              <h3>sandbox</h3>
-              <p data-i18n="pr.sandbox.text">The C++ source of all the demos, built for desktop and WebAssembly with CMake and vcpkg.</p>
-            </div>
-          </a>
+        <div class="project-lead">
+          <div>
+            <h3 data-i18n="pr.demos.title">Graphics demos in the browser</h3>
+            <p data-i18n="pr.demos.text">Graphics has been a hobby since long before it was a job. Everything here is C++ built for WebAssembly, so it runs on this site: GPU effects from my master's thesis, OpenGL programs from 2006, a chess game from 2010, a raycaster and newer experiments.</p>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="demos/" data-i18n="pr.all">All demos</a>
+            <a class="btn" href="https://github.com/marekkijo/sandbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="pr.source">Source code</span></a>
+            <a class="btn" href="archive/" data-i18n="pr.archive.title">Archive</a>
+          </div>
         </div>
+        <div class="cards" id="group-grid"></div>
 
-        <h3 class="more-title" id="videos" data-i18n="pr.videos">Older graphics and simulation projects on YouTube</h3>
+        <h3 class="more-title" id="videos" data-i18n="pr.videos">Recordings of the original programs</h3>
         <div class="cards" id="video-grid"></div>
       </div>
     </section>
@@ -173,7 +155,7 @@
         <h2 data-i18n="h.education">Education</h2>
         <div class="edu">
           <h3 data-i18n="edu.degree">MSc in Applied Informatics · University of Lodz · 2009</h3>
-          <p data-i18n="edu.thesis">Thesis: <em>Programming the Graphics Processing Unit for Advanced Visual Effects</em> (C++, OpenGL, nVidia Cg). The demos from it <a href="demos/">run in the browser</a>.</p>
+          <p data-i18n="edu.thesis">Thesis: <em>Programming the Graphics Processing Unit to Obtain Advanced Visual Effects</em> (C++, OpenGL, nVidia Cg). The demos from it <a href="demos/">run in the browser</a>.</p>
         </div>
         <p class="more-title" data-i18n="edu.hobbies">Away from the keyboard: photography, the demoscene, hardware performance and retro handhelds.</p>
       </div>
@@ -187,27 +169,73 @@
     </div>
   </footer>
 
+  <script src="demos/demos.js"></script>
   <script>
+    // The projects section is built from the list of demos of the gallery, so the two cannot drift apart.
+    // Each video of an original program is paired with the demo that runs on this site.
     const VIDEOS = [
-      ['AmnGyBpe4eE', 'Glow'],
-      ['g-nHMmEKCKo', 'Metaballs'],
-      ['yHDxmXjkPzA', 'Depth of field'],
-      ['Rn1jwKUvlRA', 'RealChess 3D'],
-      ['dIpI1zB4uWA', 'TicTacToe 3D'],
-      ['2GSG4ZeNZnM', 'Cloud simulation'],
-      ['L7lmUd2WyWg', 'Travelling salesman with a neural network'],
+      ['AmnGyBpe4eE', 'glow', { en: 'Glow', pl: 'Glow' }],
+      ['g-nHMmEKCKo', 'metaballs', { en: 'Metaballs', pl: 'Metaballs' }],
+      ['yHDxmXjkPzA', 'msc_depth_of_field', { en: 'Depth of field', pl: 'Głębia ostrości' }],
+      ['Rn1jwKUvlRA', 'real_chess', { en: 'RealChess 3D', pl: 'RealChess 3D' }],
+      ['dIpI1zB4uWA', 'tictactoe3d', { en: 'TicTacToe 3D', pl: 'Kółko i krzyżyk 3D' }],
+      ['2GSG4ZeNZnM', 'clouds', { en: 'Cloud simulation', pl: 'Symulacja chmur' }],
+      ['L7lmUd2WyWg', 'tsp', { en: 'Travelling salesman with a neural network', pl: 'Problem komiwojażera z siecią neuronową' }],
     ];
-    const grid = document.getElementById('video-grid');
-    for (const [id, title] of VIDEOS) {
-      const a = document.createElement('a');
-      a.className = 'card';
-      a.href = `https://www.youtube.com/watch?v=${id}`;
-      a.innerHTML = '<img loading="lazy" alt=""><div class="body"><h3></h3></div>';
-      a.querySelector('img').src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-      a.querySelector('h3').textContent = title;
-      a.querySelector('h3').dataset.i18n = 'video.' + id;
-      grid.appendChild(a);
-    }
+    const WORDS = {
+      en: { count: (n) => (n === 1 ? '1 demo' : `${n} demos`), run: 'Run it here', watch: 'YouTube', watchLabel: 'watch on YouTube' },
+      pl: {
+        count: (n) => (n === 1 ? '1 demo' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} dema` : `${n} dem`),
+        run: 'Uruchom tutaj', watch: 'YouTube', watchLabel: 'zobacz na YouTube',
+      },
+    };
+    const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.500z"/></svg>';
+    const make = (tag, attributes = {}, ...children) => {
+      const element = document.createElement(tag);
+      for (const [name, value] of Object.entries(attributes)) {
+        if (name === 'text') element.textContent = value;
+        else if (name === 'html') element.innerHTML = value; // only the picture above
+        else element.setAttribute(name, value);
+      }
+      element.append(...children);
+      return element;
+    };
+    // A picture that cannot be loaded leaves the plain background of its frame.
+    const picture = (src) => {
+      const image = make('img', { src, alt: '', loading: 'lazy' });
+      image.addEventListener('error', () => image.remove());
+      return image;
+    };
+
+    document.getElementById('demo-count').textContent = DEMO_GROUPS.reduce((sum, group) => sum + group.demos.length, 0);
+
+    // Called by i18n.js whenever the language is set.
+    window.renderProjects = (language) => {
+      const words = WORDS[language] || WORDS.en;
+      const pick = (value) => value[language] ?? value.en;
+      document.getElementById('group-grid').replaceChildren(...DEMO_GROUPS.map((group) => {
+        const single = group.demos.length === 1;
+        return make('a', { class: 'card', href: single ? `demos/#/${group.demos[0].name}` : `demos/#group-${group.id}` },
+          make('span', { class: 'shot' },
+            picture(`demos/shots/${group.cover || group.demos[0].name}.jpg`)),
+          make('div', { class: 'body' },
+            make('h3', { text: pick(group.title) }),
+            make('p', { text: words.count(group.demos.length) })));
+      }));
+      document.getElementById('video-grid').replaceChildren(...VIDEOS.map(([id, demo, title]) => {
+        const video = `https://www.youtube.com/watch?v=${id}`;
+        return make('div', { class: 'card video' },
+          make('a', { class: 'shot', href: video, 'aria-label': `${pick(title)}: ${words.watchLabel}` },
+            picture(`https://i.ytimg.com/vi/${id}/mqdefault.jpg`),
+            make('span', { class: 'play', html: PLAY })),
+          make('div', { class: 'body' },
+            make('h3', { text: pick(title) }),
+            make('div', { class: 'actions' },
+              make('a', { class: 'btn small primary', href: `demos/#/${demo}`, text: words.run }),
+              make('a', { class: 'btn small', href: video, text: words.watch }))));
+      }));
+    };
+    window.renderProjects(document.documentElement.lang);
   </script>
 </body>
 </html>
