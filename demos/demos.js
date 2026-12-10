@@ -205,9 +205,13 @@ const DEMO_GROUPS = [
         title: { en: 'RealChess', pl: 'RealChess' },
         text: {
           en: 'Chess against the computer, the computer against itself, or two players, with the moves animated by tweener. ' +
-            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw, and the computer avoids repeating a position.',
+            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw, and the computer avoids repeating a position. ' +
+            'View (V) switches the 2D board of 2010 to 3D: the Khronos "A Beautiful Game" set (CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) ' +
+            'or pieces the game turns itself. Drag to turn the board, scroll or pinch to zoom.',
           pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z ruchami animowanymi przez tweener. ' +
-            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem, a komputer unika powtarzania pozycji.',
+            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem, a komputer unika powtarzania pozycji. ' +
+            'Widok (V) zamienia planszę 2D z 2010 na 3D: zestaw Khronos „A Beautiful Game” (CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) ' +
+            'albo figury toczone przez samą grę. Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć.',
         },
       },
       {
@@ -303,6 +307,8 @@ const CONTROL_NAMES_PL = {
   'Turn the cube in the texture': 'Obrót sześcianu w teksturze',
   'Move forward and back': 'Ruch w przód i w tył',
   'Pick a piece, then a square': 'Wybierz figurę, potem pole',
+  'Turn the board (3D)': 'Obrót planszy (3D)',
+  'Zoom (3D)': 'Przybliżenie (3D)',
   // Thesis demos
   'Index of refraction ratio': 'Stosunek współczynników załamania',
   'Fresnel factor': 'Współczynnik Fresnela',
@@ -388,6 +394,9 @@ const CONTROL_NAMES_PL = {
   'New game': 'Nowa gra',
   // Tweener
   'View': 'Widok',
+  '2D (2010)': '2D (2010)',
+  '3D: Khronos set': '3D: zestaw Khronos',
+  '3D: turned pieces': '3D: figury toczone',
   'Curves': 'Krzywe',
   'Point': 'Punkt',
   'Easing': 'Funkcja',
