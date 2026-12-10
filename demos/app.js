@@ -12,6 +12,8 @@
         'browser. Pick one: its controls sit beside the picture and work with a mouse, a keyboard or a touch screen.',
       all: 'All demos',
       sourceAll: 'Source on GitHub',
+      description: 'Graphics programs by Marek Kijo from 2006 to today, running in the browser through WebAssembly: ' +
+        'GPU effects, OpenGL classics, a chess game and a raycaster.',
       source: 'Source code',
       video: 'Video of the original',
       how: 'How it works',
@@ -49,6 +51,8 @@
         'w przeglądarce. Wybierz jedno: sterowanie jest obok obrazu i działa myszą, klawiaturą albo dotykiem.',
       all: 'Wszystkie dema',
       sourceAll: 'Kod na GitHubie',
+      description: 'Programy graficzne Marka Kijo od 2006 roku do dziś, działające w przeglądarce dzięki WebAssembly: ' +
+        'efekty GPU, klasyki OpenGL, gra w szachy i raycaster.',
       source: 'Kod źródłowy',
       video: 'Film z oryginału',
       how: 'Jak to działa',
@@ -484,6 +488,7 @@
       $(id).title = t(key);
       $(id).setAttribute('aria-label', t(key));
     }
+    document.querySelector('meta[name="description"]').content = t('description');
     document.title = `${current ? `${pick(current.title)} · ` : ''}${t('title')} · Marek Kijo`;
     if (!current) return;
     const at = demos.indexOf(current);
