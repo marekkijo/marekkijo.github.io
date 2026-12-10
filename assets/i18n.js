@@ -75,16 +75,10 @@
       'sk.german': 'niemiecki (podstawowy)',
       'h.projects': 'Projekty',
       'pr.demos.title': 'Dema graficzne w przeglądarce',
-      'pr.demos.text': 'Grafika była moim hobby na długo przed tym, zanim stała się pracą. Efekty GPU z mojej pracy magisterskiej, programy OpenGL z 2006 roku, szachy z 2010 roku i raycaster, wszystko przeniesione do WebAssembly, więc działa właśnie tutaj.',
-      'pr.ray.title': 'Raycaster',
-      'pr.ray.text': 'Raycaster w stylu strzelanek z początku lat 90., napisany od zera w C++.',
-      'pr.chess.text': 'Szachy z 2010 roku z moim własnym silnikiem i biblioteką animacji.',
-      'pr.sandbox.text': 'Kod źródłowy C++ wszystkich dem, budowany na desktop i WebAssembly z CMake i vcpkg.',
-      'pr.videos': 'Starsze projekty graficzne i symulacje na YouTube',
-      'video.yHDxmXjkPzA': 'Głębia ostrości',
-      'video.dIpI1zB4uWA': 'Kółko i krzyżyk 3D',
-      'video.2GSG4ZeNZnM': 'Symulacja chmur',
-      'video.L7lmUd2WyWg': 'Problem komiwojażera z siecią neuronową',
+      'pr.demos.text': 'Grafika była moim hobby na długo przed tym, zanim stała się pracą. Wszystko tutaj to C++ zbudowany dla WebAssembly, więc działa na tej stronie: efekty GPU z mojej pracy magisterskiej, programy OpenGL z 2006 roku, szachy z 2010 roku, raycaster i nowsze eksperymenty.',
+      'pr.all': 'Wszystkie dema',
+      'pr.source': 'Kod źródłowy',
+      'pr.videos': 'Nagrania oryginalnych programów',
       'h.education': 'Wykształcenie',
       'edu.degree': 'Magister informatyki stosowanej · Uniwersytet Łódzki · 2009',
       'edu.thesis': 'Praca magisterska: <em>Programowanie procesora graficznego w celu uzyskania zaawansowanych efektów wizualnych</em> (C++, OpenGL, nVidia Cg). Dema z niej <a href="demos/">działają w przeglądarce</a>.',
@@ -109,6 +103,7 @@
     document.title = dict['meta.title'] || originalMeta.title;
     meta.content = dict['meta.description'] || originalMeta.description;
     document.documentElement.lang = lang;
+    if (window.renderProjects) window.renderProjects(lang);
     for (const b of document.querySelectorAll('.lang button')) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     }
