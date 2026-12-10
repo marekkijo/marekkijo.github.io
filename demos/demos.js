@@ -18,7 +18,10 @@ const DEMO_GROUPS = [
       {
         name: 'msc_reflection',
         title: { en: 'Reflection', pl: 'Odbicie' },
-        text: { en: 'A mirror torus inside a cube map.', pl: 'Lustrzany torus wewnątrz mapy sześciennej.' },
+        text: {
+          en: 'A mirror torus inside a cube map. The model and the background can be changed.',
+          pl: 'Lustrzany torus wewnątrz mapy sześciennej. Model i tło można zmieniać.',
+        },
         about: {
           en: 'For every pixel the shader reflects the direction of view about the surface normal (reflect in GLSL) and looks that direction up in a cube map: six photographs of the surroundings on the faces of a cube. The surroundings are never drawn again, so the mirror costs one texture read per pixel.',
           pl: 'Dla każdego piksela shader odbija kierunek patrzenia względem normalnej powierzchni (reflect w GLSL) i odczytuje ten kierunek z mapy sześciennej: sześciu zdjęć otoczenia na ścianach sześcianu. Otoczenie nie jest rysowane ponownie, więc lustro kosztuje jeden odczyt tekstury na piksel.',
@@ -28,8 +31,8 @@ const DEMO_GROUPS = [
         name: 'msc_refraction',
         title: { en: 'Refraction', pl: 'Załamanie' },
         text: {
-          en: 'A glass torus bending the environment behind it.',
-          pl: 'Szklany torus załamujący obraz otoczenia za sobą.',
+          en: 'A glass torus bending the environment behind it. The model and the background can be changed.',
+          pl: 'Szklany torus załamujący obraz otoczenia za sobą. Model i tło można zmieniać.',
         },
         about: {
           en: 'As with reflection, but the direction of view is bent by Snell\'s law (refract in GLSL) with the ratio of the refraction indices of air and glass, and the bent ray reads the cube map. Only the first surface is taken into account: cheap, and convincing enough. L and P change the ratio.',
@@ -40,8 +43,8 @@ const DEMO_GROUPS = [
         name: 'msc_fresnel',
         title: { en: 'Fresnel effect', pl: 'Efekt Fresnela' },
         text: {
-          en: 'Reflection and refraction mixed by the viewing angle.',
-          pl: 'Odbicie i załamanie mieszane zależnie od kąta patrzenia.',
+          en: 'Reflection and refraction mixed by the viewing angle. The model and the background can be changed.',
+          pl: 'Odbicie i załamanie mieszane zależnie od kąta patrzenia. Model i tło można zmieniać.',
         },
         about: {
           en: 'Real glass reflects more when seen at a grazing angle and lets more light through when seen head on. The shader reads both a reflected and a refracted ray from the cube map and mixes them by the angle between the view and the normal; the Fresnel factor sets how fast the mix changes with the angle.',
@@ -52,8 +55,8 @@ const DEMO_GROUPS = [
         name: 'msc_dispersion',
         title: { en: 'Chromatic dispersion', pl: 'Dyspersja chromatyczna' },
         text: {
-          en: 'The Fresnel effect with a separate refraction index for each colour channel.',
-          pl: 'Efekt Fresnela z osobnym współczynnikiem załamania dla każdej składowej koloru.',
+          en: 'The Fresnel effect with a separate refraction index for each colour channel. The model and the background can be changed.',
+          pl: 'Efekt Fresnela z osobnym współczynnikiem załamania dla każdej składowej koloru. Model i tło można zmieniać.',
         },
         about: {
           en: 'A prism splits white light because each wavelength bends by a different amount. Here the refracted ray is computed three times, with a separate ratio for red, green and blue, and each colour channel is read from its own direction, which gives coloured fringes at the edges. The result is mixed with the reflection as in the Fresnel effect.',
@@ -88,8 +91,8 @@ const DEMO_GROUPS = [
         name: 'msc_depth_of_field',
         title: { en: 'Depth of field', pl: 'Głębia ostrości' },
         text: {
-          en: 'A separable blur whose width follows the distance from the focal plane.',
-          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości.',
+          en: 'A separable blur whose width follows the distance from the focal plane, in one of three scenes.',
+          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w jednej z trzech scen.',
         },
         about: {
           en: 'As through a camera lens, only what is at the focal distance is sharp. The scene shader writes the distance of each pixel from the focal plane into the alpha channel. Then a blur runs several times, horizontally and then vertically (separable, so much cheaper than a 2D blur), and its width at each pixel follows that distance. Two framebuffers take turns as the source and the target of each pass.',
@@ -138,8 +141,8 @@ const DEMO_GROUPS = [
         name: 'metaballs',
         title: { en: 'Metaballs', pl: 'Metaballs' },
         text: {
-          en: 'Balls that merge into one surface, found by marching cubes every frame: as glass with chromatic dispersion, or painted and lit.',
-          pl: 'Kule zlewające się w jedną powierzchnię, wyznaczaną co klatkę metodą marching cubes: jako szkło z dyspersją chromatyczną albo kolorowe i oświetlone.',
+          en: 'Balls that merge into one surface, found by marching cubes every frame: as glass with chromatic dispersion in a background of your choice, or painted and lit.',
+          pl: 'Kule zlewające się w jedną powierzchnię, wyznaczaną co klatkę metodą marching cubes: jako szkło z dyspersją chromatyczną na wybranym tle albo kolorowe i oświetlone.',
         },
         about: {
           en: 'Each ball adds radius² / distance² to a field in space, and the surface is where the field equals 1, so two balls close together merge into one. Every frame the field is sampled on a grid and marching cubes turns it into triangles: each cell of the grid is cut according to which of its corners are inside. The normals come from the slope of the field, which makes the surface smooth. The glass is the dispersion shader of the thesis demos.',
@@ -261,10 +264,14 @@ const DEMO_GROUPS = [
     id: 'games2010',
     title: { en: 'Games (2010)', pl: 'Gry (2010)' },
     intro: {
-      en: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and animation library. ' +
-        'The engine and the animations are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
-      pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i biblioteką animacji. ' +
-        'Silnik i animacje to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
+      en: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and my own animation library, tweener. ' +
+        'Every move of a piece is a tween: tweener changes the position over time with one of 31 easing functions ' +
+        '(quadratic to quintic, sine, exponential, circular, elastic, back and bounce, each in, out and in-out), ' +
+        'with delays and a callback at the end. The engine and tweener are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
+      pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i moją własną biblioteką animacji, tweener. ' +
+        'Każdy ruch figury to tween: tweener zmienia pozycję w czasie według jednej z 31 funkcji wygładzania (easing) ' +
+        '(od kwadratowej do piątego stopnia, sinusoidalna, wykładnicza, kołowa, sprężysta, z odbiciem wstecz i ze sprężynowaniem, każda w wersji in, out i in-out), ' +
+        'z opóźnieniem i funkcją wywoływaną na końcu. Silnik i tweener to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/real_chess',
     demos: [
@@ -272,8 +279,36 @@ const DEMO_GROUPS = [
         name: 'real_chess',
         title: { en: 'RealChess', pl: 'RealChess' },
         text: {
-          en: 'Chess against the computer, the computer against itself, or two players, with animated moves.',
-          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z animowanymi ruchami.',
+          en: 'Chess against the computer, the computer against itself, or two players, with the moves animated by tweener. ' +
+            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw. ' +
+            'View (V) switches the 2D board of 2010 to 3D, with two piece sets on that board: the shapes of the Khronos "A Beautiful Game" set ' +
+            '(CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) or pieces the game turns itself, both in marble the game makes. ' +
+            'Drag to turn the board, scroll or pinch to zoom; with two players or two computers the camera flies over the board to the side to move.',
+          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z ruchami animowanymi przez tweener. ' +
+            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem. ' +
+            'Widok (V) zamienia planszę 2D z 2010 na 3D, z dwoma zestawami figur na tej planszy: kształty zestawu Khronos „A Beautiful Game” ' +
+            '(CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) albo figury toczone przez samą grę, oba w marmurze generowanym przez grę. ' +
+            'Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć; przy dwóch graczach lub dwóch komputerach kamera przelatuje nad planszą na stronę, która ma ruch.',
+        },
+        about: {
+          en: 'The engine of 2010 tries the moves of both sides a few moves ahead, deeper on each level, scores material and checkmates, and picks at random among the best moves. Every piece glides with a tween of tweener, and the camera flight over the board is a tween too; the computer starts thinking only after the camera has landed. The turned pieces are profiles spun around their axis, the Khronos pieces keep only their shapes, and both get one marble texture, drawn by the game, wrapped around each piece.',
+          pl: 'Silnik z 2010 roku sprawdza ruchy obu stron kilka posunięć do przodu, tym głębiej, im wyższy poziom, liczy materiał i maty i losuje jeden z najlepszych ruchów. Każda figura przesuwa się tweenem z biblioteki tweener, a przelot kamery nad planszą to też tween; komputer zaczyna myśleć dopiero, gdy kamera wyląduje. Figury toczone to profile obrócone wokół osi, figury Khronos zachowują tylko kształt, a obie dostają jedną teksturę marmuru, rysowaną przez grę i owiniętą wokół całej figury.',
+        },
+      },
+      {
+        name: 'tweener_demo',
+        title: { en: 'Tweener', pl: 'Tweener' },
+        text: {
+          en: 'The animation library of RealChess on its own. Curves: each of the 31 easings animates a value while a linear tween moves the time axis, ' +
+            'and the plot is drawn from what the library writes, frame by frame. Point: tap to send a point there with the chosen easing, ' +
+            'next to the same trip done linearly. Source: sandbox/tweener.',
+          pl: 'Biblioteka animacji z RealChess osobno. Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; ' +
+            'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
+            'obok tej samej drogi pokonanej liniowo. Kod: sandbox/tweener.',
+        },
+        about: {
+          en: 'tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
+          pl: 'tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
         },
       },
     ],
@@ -404,6 +439,8 @@ const CONTROL_NAMES_PL = {
   'Turn the cube in the texture': 'Obrót sześcianu w teksturze',
   'Move forward and back': 'Ruch w przód i w tył',
   'Pick a piece, then a square': 'Wybierz figurę, potem pole',
+  'Turn the board (3D)': 'Obrót planszy (3D)',
+  'Zoom (3D)': 'Przybliżenie (3D)',
   // Thesis demos
   'Index of refraction ratio': 'Stosunek współczynników załamania',
   'Fresnel factor': 'Współczynnik Fresnela',
@@ -424,6 +461,27 @@ const CONTROL_NAMES_PL = {
   'Geometry': 'Geometrii',
   'Normal map': 'Mapy normalnych',
   'Point size': 'Rozmiar punktu',
+  'Torus': 'Torus',
+  'Three glass balls': 'Trzy szklane kule',
+  'Four balls (2009)': 'Cztery kule (2009)',
+  'Torus knot': 'Węzeł torusowy',
+  'Background': 'Tło',
+  'Lake': 'Jezioro',
+  'Church': 'Kościół',
+  'Meadow': 'Łąka',
+  'Beach': 'Plaża',
+  'Snowy field': 'Zaśnieżone pole',
+  'Shanghai at night': 'Szanghaj nocą',
+  'Leadenhall Market': 'Leadenhall Market',
+  'None': 'Brak',
+  'Rounded cube': 'Zaokrąglony sześcian',
+  'Sunset': 'Zachód słońca',
+  'Studio': 'Studio',
+  'Checkerboard': 'Szachownica',
+  'Scene': 'Scena',
+  'Cube of cubes': 'Sześcian z sześcianów',
+  'Avenue of spheres': 'Aleja kul',
+  'Spiral of rings': 'Spirala pierścieni',
   // Metaballs
   'Material': 'Materiał',
   'Glass': 'Szkło',
@@ -487,6 +545,17 @@ const CONTROL_NAMES_PL = {
   'Shark': 'Rekin',
   // RealChess
   'New game': 'Nowa gra',
+  // Tweener
+  'View': 'Widok',
+  '2D (2010)': '2D (2010)',
+  '3D: Khronos set': '3D: Khronos',
+  '3D: turned pieces': '3D: toczone',
+  'Curves': 'Krzywe',
+  'Point': 'Punkt',
+  'Easing': 'Funkcja',
+  'Duration (s)': 'Czas trwania (s)',
+  'Compare with LINEAR': 'Porównaj z LINEAR',
+  'Send the point there (Point view)': 'Wyślij tam punkt (widok Punkt)',
   // Raycaster and voxels
   'Textures': 'Tekstury',
   'Darker with distance': 'Ciemniej z odległością',
