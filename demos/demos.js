@@ -280,13 +280,19 @@ const DEMO_GROUPS = [
         title: { en: 'RealChess', pl: 'RealChess' },
         text: {
           en: 'Chess against the computer, the computer against itself, or two players, with the moves animated by tweener. ' +
-            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw, and the computer avoids repeating a position. ' +
-            'View (V) switches the 2D board of 2010 to 3D: the Khronos "A Beautiful Game" set (CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) ' +
-            'or pieces the game turns itself. Drag to turn the board, scroll or pinch to zoom.',
+            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw. ' +
+            'View (V) switches the 2D board of 2010 to 3D, with two piece sets on that board: the shapes of the Khronos "A Beautiful Game" set ' +
+            '(CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) or pieces the game turns itself, both in marble the game makes. ' +
+            'Drag to turn the board, scroll or pinch to zoom; with two players or two computers the camera flies over the board to the side to move.',
           pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z ruchami animowanymi przez tweener. ' +
-            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem, a komputer unika powtarzania pozycji. ' +
-            'Widok (V) zamienia planszę 2D z 2010 na 3D: zestaw Khronos „A Beautiful Game” (CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) ' +
-            'albo figury toczone przez samą grę. Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć.',
+            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem. ' +
+            'Widok (V) zamienia planszę 2D z 2010 na 3D, z dwoma zestawami figur na tej planszy: kształty zestawu Khronos „A Beautiful Game” ' +
+            '(CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) albo figury toczone przez samą grę, oba w marmurze generowanym przez grę. ' +
+            'Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć; przy dwóch graczach lub dwóch komputerach kamera przelatuje nad planszą na stronę, która ma ruch.',
+        },
+        about: {
+          en: 'The engine of 2010 tries the moves of both sides a few moves ahead, deeper on each level, scores material and checkmates, and picks at random among the best moves. Every piece glides with a tween of tweener, and the camera flight over the board is a tween too; the computer starts thinking only after the camera has landed. The turned pieces are profiles spun around their axis, the Khronos pieces keep only their shapes, and both get one marble texture, drawn by the game, wrapped around each piece.',
+          pl: 'Silnik z 2010 roku sprawdza ruchy obu stron kilka posunięć do przodu, tym głębiej, im wyższy poziom, liczy materiał i maty i losuje jeden z najlepszych ruchów. Każda figura przesuwa się tweenem z biblioteki tweener, a przelot kamery nad planszą to też tween; komputer zaczyna myśleć dopiero, gdy kamera wyląduje. Figury toczone to profile obrócone wokół osi, figury Khronos zachowują tylko kształt, a obie dostają jedną teksturę marmuru, rysowaną przez grę i owiniętą wokół całej figury.',
         },
       },
       {
@@ -299,6 +305,10 @@ const DEMO_GROUPS = [
           pl: 'Biblioteka animacji z RealChess osobno. Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; ' +
             'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
             'obok tej samej drogi pokonanej liniowo. Kod: sandbox/tweener.',
+        },
+        about: {
+          en: 'tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
+          pl: 'tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
         },
       },
     ],
