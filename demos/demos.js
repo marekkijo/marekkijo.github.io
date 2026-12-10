@@ -326,10 +326,10 @@ const DEMO_GROUPS = [
         title: { en: 'Tweener', pl: 'Tweener' },
         text: {
           en: 'The animation library of RealChess on its own. Curves: each of the 31 easings animates a value while a linear tween moves the time axis, ' +
-            'and the plot is drawn from what the library writes, frame by frame. Point: tap to send a point there with the chosen easing, ' +
+            'and the plot is drawn from what the library writes, frame by frame; tap a curve to open it in the Point view. Point: tap to send a point there with the chosen easing, ' +
             'next to the same trip done linearly. Source: sandbox/tweener.',
           pl: 'Biblioteka animacji z RealChess osobno. Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; ' +
-            'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
+            'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce; dotknij krzywej, aby otworzyć ją w widoku Punkt. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
             'obok tej samej drogi pokonanej liniowo. Kod: sandbox/tweener.',
         },
         about: {
@@ -653,7 +653,7 @@ const CONTROL_NAMES_PL = {
   'Easing': 'Funkcja',
   'Duration (s)': 'Czas trwania (s)',
   'Compare with LINEAR': 'Porównaj z LINEAR',
-  'Send the point there (Point view)': 'Wyślij tam punkt (widok Punkt)',
+  'Curves: open an easing in the Point view; Point: send the point there': 'Krzywe: otwórz funkcję w widoku Punkt; Punkt: wyślij tam punkt',
   // Raycaster and voxels
   'Textures': 'Tekstury',
   'Darker with distance': 'Ciemniej z odległością',
