@@ -2,39 +2,91 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Graphics demos · Marek Kijo</title>
+  <meta name="description" content="Graphics programs by Marek Kijo from 2006 to today, running in the browser through WebAssembly: GPU effects, OpenGL classics, a chess game and a raycaster.">
+  <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <nav><a href="../">Home</a> · <a href="https://github.com/marekkijo/sandbox">Source on GitHub</a></nav>
-    <h1>Graphics demos</h1>
-    <p class="lead">Old graphics programs of mine, ported to WebAssembly so they run right here in the browser. They need WebGL 2 and work best with a mouse and keyboard.</p>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Marek Kijo</a>
+      <nav>
+        <a href="#/" data-text="all">All demos</a>
+        <a href="https://github.com/marekkijo/sandbox" data-text="sourceAll">Source on GitHub</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- One running demo with its controls. Shown when the address names a demo, as in #/msc_fresnel. -->
+  <section class="stage" id="stage" hidden>
+    <div class="wrap">
+      <div class="stage-head">
+        <a class="pill" id="back" href="#/"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span data-text="all">All demos</span></a>
+        <div class="stage-title">
+          <h1 id="demo-title"></h1>
+          <p id="demo-group"></p>
+        </div>
+        <div class="stage-step">
+          <a class="round" id="previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+          <span id="position"></span>
+          <a class="round" id="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="stage-body" id="stage-body">
+        <div class="screen" id="screen">
+          <div class="loading" id="loading">
+            <div class="loading-box">
+              <div class="spinner"></div>
+              <p id="loading-text"></p>
+              <div class="bar"><i id="loading-bar"></i></div>
+            </div>
+          </div>
+          <div class="hint" id="hint"></div>
+          <div class="screen-buttons">
+            <button type="button" class="round" id="toggle-panel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+            <button type="button" class="round" id="toggle-full"><svg viewBox="0 0 24 24"><path class="grow" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="shrink" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+          </div>
+        </div>
+        <aside class="panel" id="panel">
+          <div class="panel-scroll">
+            <p class="about" id="demo-text"></p>
+            <div class="controls" id="controls"></div>
+            <div id="legend"></div>
+            <div id="keyboard"></div>
+            <p class="links"><a id="demo-source" data-text="source">Source code</a><a id="demo-video" data-text="video" hidden>Video of the original</a></p>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="strip" id="strip"></nav>
+    </div>
+  </section>
+
+  <header class="hero" id="hero">
+    <div class="wrap">
+      <p class="eyebrow">2006 – 2026</p>
+      <h1 data-text="title">Graphics demos</h1>
+      <p class="summary" data-text="lead"></p>
+    </div>
   </header>
-  <main id="groups"></main>
-  <footer>Marek Kijo · All demos are built from the <a href="https://github.com/marekkijo/sandbox">sandbox</a> repository.</footer>
+
+  <main class="wrap" id="gallery"></main>
+
+  <footer>
+    <div class="wrap">
+      <span>Marek Kijo</span>
+      <span data-text="footer"></span>
+    </div>
+  </footer>
+
   <script src="demos.js"></script>
-  <script>
-    const main = document.getElementById('groups');
-    for (const group of DEMO_GROUPS) {
-      const section = document.createElement('section');
-      section.innerHTML = `<h2></h2><p class="intro"></p><p class="source"><a>Source code</a></p><div class="grid"></div>`;
-      section.querySelector('h2').textContent = group.title;
-      section.querySelector('.intro').textContent = group.intro;
-      section.querySelector('.source a').href = group.source;
-      const grid = section.querySelector('.grid');
-      for (const [name, title, text] of group.demos) {
-        const card = document.createElement('a');
-        card.className = 'card';
-        card.href = `play.html?d=${name}`;
-        card.innerHTML = '<h3></h3><p></p>';
-        card.querySelector('h3').textContent = title;
-        card.querySelector('p').textContent = text;
-        grid.appendChild(card);
-      }
-      main.appendChild(section);
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

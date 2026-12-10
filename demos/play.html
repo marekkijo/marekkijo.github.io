@@ -3,58 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo · Marek Kijo</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Graphics demos · Marek Kijo</title>
+  <script>
+    // Demos used to have a page of their own, play.html?d=name. They now open on the gallery page.
+    const name = new URLSearchParams(location.search).get('d') || '';
+    location.replace(`./#/${encodeURIComponent(name)}`);
+  </script>
 </head>
 <body>
-  <header>
-    <nav><a href="./">All demos</a> · <a id="source" href="https://github.com/marekkijo/sandbox">Source code</a></nav>
-    <h1 id="title">Demo</h1>
-  </header>
-  <main>
-    <div class="player">
-      <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
-      <div id="status">Loading…</div>
-    </div>
-    <div class="about">
-      <p id="text"></p>
-      <p class="keys" id="keys"></p>
-    </div>
-  </main>
-  <script src="demos.js"></script>
-  <script>
-    const id = new URLSearchParams(location.search).get('d');
-    const demo = findDemo(id);
-    const status = document.getElementById('status');
-    if (!demo) {
-      status.textContent = 'Unknown demo.';
-    } else {
-      document.title = `${demo.title} · Marek Kijo`;
-      document.getElementById('title').textContent = demo.title;
-      document.getElementById('text').textContent = demo.text;
-      document.getElementById('keys').textContent = demo.keys ? `Keys: ${demo.keys}` : '';
-      document.getElementById('source').href = `${demo.group.source}/${demo.name}`;
-      const canvas = document.getElementById('canvas');
-      canvas.addEventListener('webglcontextlost', (e) => { status.textContent = 'WebGL context lost, reload the page.'; e.preventDefault(); });
-      canvas.addEventListener('mousedown', () => canvas.focus());
-      var Module = {
-        canvas,
-        locateFile: (path) => `${demo.name}/${path}`,
-        print: (text) => console.log(text),
-        printErr: (text) => console.warn(text),
-        setStatus: (text) => { status.textContent = text ? text.replace(/\(.*\)/, '').trim() : ''; },
-        onRuntimeInitialized: () => {
-          status.textContent = '';
-          canvas.focus();
-          setTimeout(() => { document.title = `${demo.title} · Marek Kijo`; }, 1000);
-        },
-      };
-      window.Module = Module;
-      window.onerror = () => { status.textContent = 'Something went wrong. This demo needs WebGL 2.'; };
-      const script = document.createElement('script');
-      script.src = `${demo.name}/${demo.name}.js`;
-      document.body.appendChild(script);
-    }
-  </script>
+  <p><a href="./">Graphics demos</a></p>
 </body>
 </html>
