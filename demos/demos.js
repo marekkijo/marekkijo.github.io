@@ -37,6 +37,16 @@ const DEMO_GROUPS = [
     ],
   },
   {
+    id: 'games2010',
+    title: 'Games (2010)',
+    intro: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and animation library. ' +
+      'The engine and the animations are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
+    source: 'https://github.com/marekkijo/sandbox/tree/main/real_chess',
+    demos: [
+      ['real_chess', 'RealChess', 'Chess against the computer, the computer against itself, or two players, with animated moves.', 'Mouse: pick a mode and a level, click a piece, then a highlighted square'],
+    ],
+  },
+  {
     id: 'wolf',
     title: 'Raycaster and voxels (2023 to 2025)',
     intro: 'A raycaster in the style of early 1990s shooters, written from scratch in C++ on SDL3. ' +
