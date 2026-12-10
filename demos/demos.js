@@ -550,6 +550,8 @@ const CONTROL_NAMES_PL = {
   'Shininess': 'Połysk',
   'Light distance': 'Odległość światła',
   'Smooth texture filtering': 'Wygładzanie tekstury',
+  'Auto-rotate': 'Automatyczny obrót',
+  'Auto-rotate the cube in the texture': 'Automatyczny obrót sześcianu w teksturze',
   'Focal distance': 'Odległość ostrości',
   'Focal range': 'Zakres ostrości',
   'Blur power': 'Siła rozmycia',
