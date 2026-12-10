@@ -155,6 +155,9 @@ footer .wrap::before { content: ""; flex: 0 0 100%; border-top: 1px solid var(--
 .panel-scroll { position: absolute; inset: 0; overflow-y: auto; padding: 18px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .panel .about { margin: 0 0 16px; color: #cfd3da; font-size: 14.5px; line-height: 1.55; }
 .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--muted); margin: 22px 0 10px; font-weight: 600; }
+.panel .how { margin: -6px 0 16px; }
+.panel .how summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: max-content; }
+.panel .how p { margin: 8px 0 0; color: #cfd3da; font-size: 14px; line-height: 1.6; }
 .panel .links { margin: 20px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .panel .old-keys { color: var(--muted); font-size: 14px; }
 

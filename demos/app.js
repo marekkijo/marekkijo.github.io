@@ -13,6 +13,7 @@
       sourceAll: 'Source on GitHub',
       source: 'Source code',
       video: 'Video of the original',
+      how: 'How it works',
       footer: 'All demos are built from the sandbox repository on GitHub.',
       previous: 'Previous demo',
       next: 'Next demo',
@@ -49,6 +50,7 @@
       sourceAll: 'Kod na GitHubie',
       source: 'Kod źródłowy',
       video: 'Film z oryginału',
+      how: 'Jak to działa',
       footer: 'Wszystkie dema są budowane z repozytorium sandbox na GitHubie.',
       previous: 'Poprzednie demo',
       next: 'Następne demo',
@@ -487,6 +489,8 @@
     $('demo-title').textContent = pick(current.title);
     $('demo-group').textContent = pick(current.group.title);
     $('demo-text').textContent = pick(current.text);
+    $('demo-how').hidden = !current.about;
+    $('demo-about').textContent = current.about ? pick(current.about) : '';
     $('demo-source').href = current.group.source;
     $('demo-video').hidden = !current.group.video;
     if (current.group.video) $('demo-video').href = current.group.video;
