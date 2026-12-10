@@ -264,10 +264,14 @@ const DEMO_GROUPS = [
     id: 'games2010',
     title: { en: 'Games (2010)', pl: 'Gry (2010)' },
     intro: {
-      en: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and animation library. ' +
-        'The engine and the animations are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
-      pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i biblioteką animacji. ' +
-        'Silnik i animacje to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
+      en: 'A chess game written in 2010 with Qt 4 and OpenGL, with my own chess engine and my own animation library, tweener. ' +
+        'Every move of a piece is a tween: tweener changes the position over time with one of 31 easing functions ' +
+        '(quadratic to quintic, sine, exponential, circular, elastic, back and bounce, each in, out and in-out), ' +
+        'with delays and a callback at the end. The engine and tweener are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
+      pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i moją własną biblioteką animacji, tweener. ' +
+        'Każdy ruch figury to tween: tweener zmienia pozycję w czasie według jednej z 31 funkcji wygładzania (easing) ' +
+        '(od kwadratowej do piątego stopnia, sinusoidalna, wykładnicza, kołowa, sprężysta, z odbiciem wstecz i ze sprężynowaniem, każda w wersji in, out i in-out), ' +
+        'z opóźnieniem i funkcją wywoływaną na końcu. Silnik i tweener to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/real_chess',
     demos: [
@@ -275,8 +279,36 @@ const DEMO_GROUPS = [
         name: 'real_chess',
         title: { en: 'RealChess', pl: 'RealChess' },
         text: {
-          en: 'Chess against the computer, the computer against itself, or two players, with animated moves.',
-          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z animowanymi ruchami.',
+          en: 'Chess against the computer, the computer against itself, or two players, with the moves animated by tweener. ' +
+            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw. ' +
+            'View (V) switches the 2D board of 2010 to 3D, with two piece sets on that board: the shapes of the Khronos "A Beautiful Game" set ' +
+            '(CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) or pieces the game turns itself, both in marble the game makes. ' +
+            'Drag to turn the board, scroll or pinch to zoom; with two players or two computers the camera flies over the board to the side to move.',
+          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z ruchami animowanymi przez tweener. ' +
+            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem. ' +
+            'Widok (V) zamienia planszę 2D z 2010 na 3D, z dwoma zestawami figur na tej planszy: kształty zestawu Khronos „A Beautiful Game” ' +
+            '(CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) albo figury toczone przez samą grę, oba w marmurze generowanym przez grę. ' +
+            'Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć; przy dwóch graczach lub dwóch komputerach kamera przelatuje nad planszą na stronę, która ma ruch.',
+        },
+        about: {
+          en: 'The engine of 2010 tries the moves of both sides a few moves ahead, deeper on each level, scores material and checkmates, and picks at random among the best moves. Every piece glides with a tween of tweener, and the camera flight over the board is a tween too; the computer starts thinking only after the camera has landed. The turned pieces are profiles spun around their axis, the Khronos pieces keep only their shapes, and both get one marble texture, drawn by the game, wrapped around each piece.',
+          pl: 'Silnik z 2010 roku sprawdza ruchy obu stron kilka posunięć do przodu, tym głębiej, im wyższy poziom, liczy materiał i maty i losuje jeden z najlepszych ruchów. Każda figura przesuwa się tweenem z biblioteki tweener, a przelot kamery nad planszą to też tween; komputer zaczyna myśleć dopiero, gdy kamera wyląduje. Figury toczone to profile obrócone wokół osi, figury Khronos zachowują tylko kształt, a obie dostają jedną teksturę marmuru, rysowaną przez grę i owiniętą wokół całej figury.',
+        },
+      },
+      {
+        name: 'tweener_demo',
+        title: { en: 'Tweener', pl: 'Tweener' },
+        text: {
+          en: 'The animation library of RealChess on its own. Curves: each of the 31 easings animates a value while a linear tween moves the time axis, ' +
+            'and the plot is drawn from what the library writes, frame by frame. Point: tap to send a point there with the chosen easing, ' +
+            'next to the same trip done linearly. Source: sandbox/tweener.',
+          pl: 'Biblioteka animacji z RealChess osobno. Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; ' +
+            'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
+            'obok tej samej drogi pokonanej liniowo. Kod: sandbox/tweener.',
+        },
+        about: {
+          en: 'tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
+          pl: 'tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
         },
       },
     ],
@@ -380,6 +412,8 @@ const CONTROL_NAMES_PL = {
   'Turn the cube in the texture': 'Obrót sześcianu w teksturze',
   'Move forward and back': 'Ruch w przód i w tył',
   'Pick a piece, then a square': 'Wybierz figurę, potem pole',
+  'Turn the board (3D)': 'Obrót planszy (3D)',
+  'Zoom (3D)': 'Przybliżenie (3D)',
   // Thesis demos
   'Index of refraction ratio': 'Stosunek współczynników załamania',
   'Fresnel factor': 'Współczynnik Fresnela',
@@ -484,6 +518,17 @@ const CONTROL_NAMES_PL = {
   'Shark': 'Rekin',
   // RealChess
   'New game': 'Nowa gra',
+  // Tweener
+  'View': 'Widok',
+  '2D (2010)': '2D (2010)',
+  '3D: Khronos set': '3D: Khronos',
+  '3D: turned pieces': '3D: toczone',
+  'Curves': 'Krzywe',
+  'Point': 'Punkt',
+  'Easing': 'Funkcja',
+  'Duration (s)': 'Czas trwania (s)',
+  'Compare with LINEAR': 'Porównaj z LINEAR',
+  'Send the point there (Point view)': 'Wyślij tam punkt (widok Punkt)',
   // Raycaster and voxels
   'Textures': 'Tekstury',
   'Darker with distance': 'Ciemniej z odległością',
