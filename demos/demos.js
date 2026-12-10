@@ -18,7 +18,10 @@ const DEMO_GROUPS = [
       {
         name: 'msc_reflection',
         title: { en: 'Reflection', pl: 'Odbicie' },
-        text: { en: 'A mirror torus inside a cube map.', pl: 'Lustrzany torus wewnątrz mapy sześciennej.' },
+        text: {
+          en: 'A mirror torus inside a cube map. The model and the background can be changed.',
+          pl: 'Lustrzany torus wewnątrz mapy sześciennej. Model i tło można zmieniać.',
+        },
         about: {
           en: 'For every pixel the shader reflects the direction of view about the surface normal (reflect in GLSL) and looks that direction up in a cube map: six photographs of the surroundings on the faces of a cube. The surroundings are never drawn again, so the mirror costs one texture read per pixel.',
           pl: 'Dla każdego piksela shader odbija kierunek patrzenia względem normalnej powierzchni (reflect w GLSL) i odczytuje ten kierunek z mapy sześciennej: sześciu zdjęć otoczenia na ścianach sześcianu. Otoczenie nie jest rysowane ponownie, więc lustro kosztuje jeden odczyt tekstury na piksel.',
@@ -28,8 +31,8 @@ const DEMO_GROUPS = [
         name: 'msc_refraction',
         title: { en: 'Refraction', pl: 'Załamanie' },
         text: {
-          en: 'A glass torus bending the environment behind it.',
-          pl: 'Szklany torus załamujący obraz otoczenia za sobą.',
+          en: 'A glass torus bending the environment behind it. The model and the background can be changed.',
+          pl: 'Szklany torus załamujący obraz otoczenia za sobą. Model i tło można zmieniać.',
         },
         about: {
           en: 'As with reflection, but the direction of view is bent by Snell\'s law (refract in GLSL) with the ratio of the refraction indices of air and glass, and the bent ray reads the cube map. Only the first surface is taken into account: cheap, and convincing enough. L and P change the ratio.',
@@ -40,8 +43,8 @@ const DEMO_GROUPS = [
         name: 'msc_fresnel',
         title: { en: 'Fresnel effect', pl: 'Efekt Fresnela' },
         text: {
-          en: 'Reflection and refraction mixed by the viewing angle.',
-          pl: 'Odbicie i załamanie mieszane zależnie od kąta patrzenia.',
+          en: 'Reflection and refraction mixed by the viewing angle. The model and the background can be changed.',
+          pl: 'Odbicie i załamanie mieszane zależnie od kąta patrzenia. Model i tło można zmieniać.',
         },
         about: {
           en: 'Real glass reflects more when seen at a grazing angle and lets more light through when seen head on. The shader reads both a reflected and a refracted ray from the cube map and mixes them by the angle between the view and the normal; the Fresnel factor sets how fast the mix changes with the angle.',
@@ -52,8 +55,8 @@ const DEMO_GROUPS = [
         name: 'msc_dispersion',
         title: { en: 'Chromatic dispersion', pl: 'Dyspersja chromatyczna' },
         text: {
-          en: 'The Fresnel effect with a separate refraction index for each colour channel.',
-          pl: 'Efekt Fresnela z osobnym współczynnikiem załamania dla każdej składowej koloru.',
+          en: 'The Fresnel effect with a separate refraction index for each colour channel. The model and the background can be changed.',
+          pl: 'Efekt Fresnela z osobnym współczynnikiem załamania dla każdej składowej koloru. Model i tło można zmieniać.',
         },
         about: {
           en: 'A prism splits white light because each wavelength bends by a different amount. Here the refracted ray is computed three times, with a separate ratio for red, green and blue, and each colour channel is read from its own direction, which gives coloured fringes at the edges. The result is mixed with the reflection as in the Fresnel effect.',
@@ -88,8 +91,8 @@ const DEMO_GROUPS = [
         name: 'msc_depth_of_field',
         title: { en: 'Depth of field', pl: 'Głębia ostrości' },
         text: {
-          en: 'A separable blur whose width follows the distance from the focal plane.',
-          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości.',
+          en: 'A separable blur whose width follows the distance from the focal plane, in one of three scenes.',
+          pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w jednej z trzech scen.',
         },
         about: {
           en: 'As through a camera lens, only what is at the focal distance is sharp. The scene shader writes the distance of each pixel from the focal plane into the alpha channel. Then a blur runs several times, horizontally and then vertically (separable, so much cheaper than a 2D blur), and its width at each pixel follows that distance. Two framebuffers take turns as the source and the target of each pass.',
@@ -138,8 +141,8 @@ const DEMO_GROUPS = [
         name: 'metaballs',
         title: { en: 'Metaballs', pl: 'Metaballs' },
         text: {
-          en: 'Balls that merge into one surface, found by marching cubes every frame: as glass with chromatic dispersion, or painted and lit.',
-          pl: 'Kule zlewające się w jedną powierzchnię, wyznaczaną co klatkę metodą marching cubes: jako szkło z dyspersją chromatyczną albo kolorowe i oświetlone.',
+          en: 'Balls that merge into one surface, found by marching cubes every frame: as glass with chromatic dispersion in a background of your choice, or painted and lit.',
+          pl: 'Kule zlewające się w jedną powierzchnię, wyznaczaną co klatkę metodą marching cubes: jako szkło z dyspersją chromatyczną na wybranym tle albo kolorowe i oświetlone.',
         },
         about: {
           en: 'Each ball adds radius² / distance² to a field in space, and the surface is where the field equals 1, so two balls close together merge into one. Every frame the field is sampled on a grid and marching cubes turns it into triangles: each cell of the grid is cut according to which of its corners are inside. The normals come from the slope of the field, which makes the surface smooth. The glass is the dispersion shader of the thesis demos.',
@@ -397,6 +400,27 @@ const CONTROL_NAMES_PL = {
   'Geometry': 'Geometrii',
   'Normal map': 'Mapy normalnych',
   'Point size': 'Rozmiar punktu',
+  'Torus': 'Torus',
+  'Three glass balls': 'Trzy szklane kule',
+  'Four balls (2009)': 'Cztery kule (2009)',
+  'Torus knot': 'Węzeł torusowy',
+  'Background': 'Tło',
+  'Lake': 'Jezioro',
+  'Church': 'Kościół',
+  'Meadow': 'Łąka',
+  'Beach': 'Plaża',
+  'Snowy field': 'Zaśnieżone pole',
+  'Shanghai at night': 'Szanghaj nocą',
+  'Leadenhall Market': 'Leadenhall Market',
+  'None': 'Brak',
+  'Rounded cube': 'Zaokrąglony sześcian',
+  'Sunset': 'Zachód słońca',
+  'Studio': 'Studio',
+  'Checkerboard': 'Szachownica',
+  'Scene': 'Scena',
+  'Cube of cubes': 'Sześcian z sześcianów',
+  'Avenue of spheres': 'Aleja kul',
+  'Spiral of rings': 'Spirala pierścieni',
   // Metaballs
   'Material': 'Materiał',
   'Glass': 'Szkło',
