@@ -48,7 +48,7 @@ const DEMO_GROUPS = [
         },
         about: {
           en: 'Real glass reflects more when seen at a grazing angle and lets more light through when seen head on. The shader reads both a reflected and a refracted ray from the cube map and mixes them by the angle between the view and the normal; the Fresnel factor sets how fast the mix changes with the angle.',
-          pl: 'Prawdziwe szkło odbija więcej, gdy patrzymy na nie pod ostrym kątem, a przepuszcza więcej, gdy patrzymy na wprost. Shader odczytuje z mapy sześciennej promień odbity i załamany i miesza je zależnie od kąta między kierunkiem patrzenia a normalną; współczynnik Fresnela decyduje, jak szybko ta proporcja zmienia się z kątem.',
+          pl: 'Prawdziwe szkło odbija więcej, gdy patrzymy prawie wzdłuż jego powierzchni, a przepuszcza więcej, gdy patrzymy na wprost. Shader odczytuje z mapy sześciennej promień odbity i załamany i miesza je zależnie od kąta między kierunkiem patrzenia a normalną; współczynnik Fresnela decyduje, jak szybko ta proporcja zmienia się z kątem.',
         },
       },
       {
@@ -68,11 +68,11 @@ const DEMO_GROUPS = [
         title: { en: 'Blinn-Phong lighting', pl: 'Oświetlenie Blinna-Phonga' },
         text: {
           en: 'A coarse sphere lit per vertex or per fragment.',
-          pl: 'Zgrubna kula oświetlana per wierzchołek albo per fragment.',
+          pl: 'Kula o rzadkiej siatce oświetlana per wierzchołek albo per fragment.',
         },
         about: {
-          en: 'Blinn-Phong lighting: diffuse light from the angle between the normal and the light, and a highlight from the half vector between the light and the view. Per vertex, the light is computed at the corners of a 10 x 10 sphere and blended across each triangle, so the highlight smears and jumps from vertex to vertex; per fragment, it is computed for every pixel and stays round. V switches between the two.',
-          pl: 'Oświetlenie Blinna-Phonga: światło rozproszone z kąta między normalną a kierunkiem światła i odblask z wektora połówkowego między światłem a kierunkiem patrzenia. Per wierzchołek światło jest liczone w narożnikach kuli 10 x 10 i interpolowane na trójkątach, więc odblask się rozmywa i skacze od wierzchołka do wierzchołka; per fragment jest liczone dla każdego piksela i pozostaje okrągłe. V przełącza między nimi.',
+          en: 'Blinn-Phong lighting: diffuse light from the angle between the normal and the light, and a highlight from the half vector between the light and the view. Per vertex, the light is computed at the corners of a 10 x 10 sphere and blended across each triangle, so the highlight smears and jumps from vertex to vertex; per fragment, it is computed for every pixel and the highlight stays round. V switches between the two.',
+          pl: 'Oświetlenie Blinna-Phonga: światło rozproszone z kąta między normalną a kierunkiem światła i odblask z wektora połówkowego między światłem a kierunkiem patrzenia. Per wierzchołek światło jest liczone w narożnikach kuli 10 x 10 i interpolowane na trójkątach, więc odblask się rozmywa i skacze od wierzchołka do wierzchołka; per fragment jest liczone dla każdego piksela i odblask pozostaje okrągły. V przełącza między nimi.',
         },
       },
       {
@@ -127,11 +127,13 @@ const DEMO_GROUPS = [
   },
   {
     id: 'metaballs',
-    title: { en: 'Metaballs (2009, rebuilt)', pl: 'Metaballs (2009, rekonstrukcja)' },
+    title: { en: 'Metaballs (2008 to 2009, rebuilt)', pl: 'Metaballs (2008 – 2009, rekonstrukcja)' },
     intro: {
-      en: 'A demo I wrote in 2009 in C++ with OpenGL and nVidia Cg. Its source is lost: a build of an early version with its shaders ' +
+      en: 'A demo I wrote in 2008 and 2009 in C++ with OpenGL and nVidia Cg, first shown in April 2008 at the Festival of Science, Technology and Art in Lodz. ' +
+        'Its source is lost: a build of an early version with its shaders ' +
         'and a video of the later one are all that is left, so this is a reconstruction of what they show, not the old code.',
-      pl: 'Demo, które napisałem w 2009 roku w C++ z OpenGL i nVidia Cg. Kod źródłowy zaginął: został tylko plik exe wczesnej wersji z shaderami ' +
+      pl: 'Demo, które pisałem w latach 2008 – 2009 w C++ z OpenGL i nVidia Cg, pokazane po raz pierwszy w kwietniu 2008 roku na Festiwalu Nauki, Techniki i Sztuki w Łodzi. ' +
+        'Kod źródłowy zaginął: został tylko plik exe wczesnej wersji z shaderami ' +
         'i film z późniejszej, więc to rekonstrukcja tego, co na nich widać, a nie stary kod.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/metaballs',
@@ -183,7 +185,7 @@ const DEMO_GROUPS = [
         },
         about: {
           en: 'Every snowflake is a small Koch snowflake: a triangle whose sides are replaced, again and again, by four shorter segments with a spike in the middle. Each flake has its own size, speed, drift and spin. Today they are all instances of one shape, drawn in one call; in 2006 each was a list of glVertex calls, every frame.',
-          pl: 'Każdy płatek to mały płatek Kocha: trójkąt, którego boki są raz po raz zastępowane czterema krótszymi odcinkami z ostrzem pośrodku. Każdy płatek ma własny rozmiar, prędkość, dryf i obrót. Dziś wszystkie są instancjami jednego kształtu, rysowanymi jednym wywołaniem; w 2006 roku każdy był listą wywołań glVertex, co klatkę.',
+          pl: 'Każdy płatek to mały płatek Kocha: trójkąt, którego boki są raz po raz zastępowane czterema krótszymi odcinkami z kolcem pośrodku. Każdy płatek ma własny rozmiar, prędkość, dryf i obrót. Dziś wszystkie są instancjami jednego kształtu, rysowanymi jednym wywołaniem; w 2006 roku każdy był listą wywołań glVertex, co klatkę.',
         },
       },
       {
@@ -219,7 +221,7 @@ const DEMO_GROUPS = [
         },
         about: {
           en: 'The Koch snowflake up close: start with a polygon, replace the middle third of each side with two sides of a smaller triangle, and repeat. The number of steps, the corners of the starting polygon and random spikes change its shape. Behind it falls the snow, with light and linear fog, as glFog did it.',
-          pl: 'Płatek Kocha z bliska: zaczynamy od wielokąta, środkową jedną trzecią każdego boku zastępujemy dwoma bokami mniejszego trójkąta i powtarzamy. Liczba kroków, liczba narożników wielokąta i losowe ostrza zmieniają jego kształt. Za nim pada śnieg, ze światłem i liniową mgłą, jak robił to glFog.',
+          pl: 'Płatek Kocha z bliska: zaczynamy od wielokąta, środkową jedną trzecią każdego boku zastępujemy dwoma bokami mniejszego trójkąta i powtarzamy. Liczba kroków, liczba narożników wielokąta i losowe kolce zmieniają jego kształt. Za nim pada śnieg, ze światłem i liniową mgłą, jak robił to glFog.',
         },
       },
       {
@@ -281,7 +283,7 @@ const DEMO_GROUPS = [
         },
         about: {
           en: 'Every particle is one square facing the camera, drawn by instancing, with a sprite computed in the fragment shader. Additive blending is what makes them glow: where they overlap the light adds up. The HDR mode adds without a limit in a half float image and tone maps the result with the ACES curve; bloom blurs the bright parts at half the size and adds them again. Trails fade the previous frame towards the background instead of clearing it. The shapes are animated by tweener, the animation library of RealChess: the shape is cut into slices, each with a tween of its own, delayed one after another, with any of its 31 easings.',
-          pl: 'Każda cząstka to jeden kwadrat zwrócony do kamery, rysowany instancjonowaniem, ze spritem liczonym w fragment shaderze. To mieszanie addytywne sprawia, że świecą: tam, gdzie się nakładają, światło się sumuje. Tryb HDR dodaje bez ograniczenia w obrazie half float i mapuje wynik krzywą ACES; bloom rozmywa jasne miejsca w połowie rozdzielczości i dodaje je ponownie. Smugi wygaszają poprzednią klatkę w stronę tła zamiast ją czyścić. Kształty animuje tweener, biblioteka animacji z RealChess: kształt jest pocięty na plastry, każdy z własną animacją, opóźnioną jedna po drugiej, z dowolną z 31 funkcji wygładzania.',
+          pl: 'Każda cząstka to jeden kwadrat zwrócony do kamery, rysowany instancjonowaniem, ze spritem liczonym w fragment shaderze. To mieszanie addytywne sprawia, że świecą: tam, gdzie się nakładają, światło się sumuje. Tryb HDR dodaje bez ograniczenia w obrazie half float i mapuje wynik krzywą ACES; bloom rozmywa jasne miejsca w połowie rozdzielczości i dodaje je ponownie. Smugi wygaszają poprzednią klatkę w stronę tła zamiast ją czyścić. Kształty animuje tweener, biblioteka animacji z RealChess: kształt jest pocięty na plastry, każdy z własną animacją, kolejne coraz bardziej opóźnione, z dowolną z 31 funkcji wygładzania.',
         },
       },
     ],
@@ -296,7 +298,7 @@ const DEMO_GROUPS = [
         'with delays and a callback at the end. The engine and tweener are the original code; the Qt window is replaced with SDL3 and WebGL 2.',
       pl: 'Szachy napisane w 2010 roku w Qt 4 i OpenGL, z moim własnym silnikiem szachowym i moją własną biblioteką animacji, tweener. ' +
         'Każdy ruch figury to tween: tweener zmienia pozycję w czasie według jednej z 31 funkcji wygładzania (easing) ' +
-        '(od kwadratowej do piątego stopnia, sinusoidalna, wykładnicza, kołowa, sprężysta, z odbiciem wstecz i ze sprężynowaniem, każda w wersji in, out i in-out), ' +
+        '(od kwadratowej do piątego stopnia, sinusoidalna, wykładnicza, kołowa, sprężysta, z cofnięciem i z odbijaniem, każda w wersji in, out i in-out), ' +
         'z opóźnieniem i funkcją wywoływaną na końcu. Silnik i tweener to oryginalny kod; okno Qt zastąpiły SDL3 i WebGL 2.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/real_chess',
@@ -305,36 +307,26 @@ const DEMO_GROUPS = [
         name: 'real_chess',
         title: { en: 'RealChess', pl: 'RealChess' },
         text: {
-          en: 'Chess against the computer, the computer against itself, or two players, with the moves animated by tweener. ' +
-            'Threefold repetition, the fifty-move rule and insufficient material end the game in a draw. ' +
-            'View (V) switches the 2D board of 2010 to 3D, with two piece sets on that board: the shapes of the Khronos "A Beautiful Game" set ' +
-            '(CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) or pieces the game turns itself, both in marble the game makes. ' +
-            'Drag to turn the board, scroll or pinch to zoom; with two players or two computers the camera flies over the board to the side to move.',
-          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z ruchami animowanymi przez tweener. ' +
-            'Trzykrotne powtórzenie pozycji, zasada 50 ruchów i brak materiału kończą grę remisem. ' +
-            'Widok (V) zamienia planszę 2D z 2010 na 3D, z dwoma zestawami figur na tej planszy: kształty zestawu Khronos „A Beautiful Game” ' +
-            '(CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) albo figury toczone przez samą grę, oba w marmurze generowanym przez grę. ' +
-            'Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć; przy dwóch graczach lub dwóch komputerach kamera przelatuje nad planszą na stronę, która ma ruch.',
+          en: 'Chess against the computer, the computer against itself, or two players, with every move animated by tweener. ' +
+            'On the 2D board of 2010 or in 3D, with two sets of pieces.',
+          pl: 'Szachy przeciw komputerowi, komputer przeciw sobie albo dwóch graczy, z każdym ruchem animowanym przez tweener. ' +
+            'Na planszy 2D z 2010 roku albo w 3D, z dwoma zestawami figur.',
         },
         about: {
-          en: 'The engine of 2010 tries the moves of both sides a few moves ahead, deeper on each level, scores material and checkmates, and picks at random among the best moves. Every piece glides with a tween of tweener, and the camera flight over the board is a tween too; the computer starts thinking only after the camera has landed. The turned pieces are profiles spun around their axis, the Khronos pieces keep only their shapes, and both get one marble texture, drawn by the game, wrapped around each piece.',
-          pl: 'Silnik z 2010 roku sprawdza ruchy obu stron kilka posunięć do przodu, tym głębiej, im wyższy poziom, liczy materiał i maty i losuje jeden z najlepszych ruchów. Każda figura przesuwa się tweenem z biblioteki tweener, a przelot kamery nad planszą to też tween; komputer zaczyna myśleć dopiero, gdy kamera wyląduje. Figury toczone to profile obrócone wokół osi, figury Khronos zachowują tylko kształt, a obie dostają jedną teksturę marmuru, rysowaną przez grę i owiniętą wokół całej figury.',
+          en: 'The engine of 2010 tries the moves of both sides a few moves ahead, deeper on each level, scores material and checkmates, and picks at random among the best moves. Threefold repetition, the fifty-move rule and insufficient material end the game in a draw. Every piece glides with a tween of tweener. View (V) switches the 2D board of 2010 to 3D, with two sets of pieces on that board: the shapes of the Khronos "A Beautiful Game" set (CC BY 4.0, by Moeen Sayed and Mujtaba Sayed) or pieces the game turns itself, profiles spun around their axis; both get one marble texture, drawn by the game, wrapped around each piece. Drag to turn the board, scroll or pinch to zoom. With two players or two computers the camera flies over the board to the side to move, which is a tween too, and the computer starts thinking only after the camera has landed.',
+          pl: 'Silnik z 2010 roku sprawdza ruchy obu stron kilka posunięć do przodu, tym głębiej, im wyższy poziom, liczy materiał i maty i losuje jeden z najlepszych ruchów. Trzykrotne powtórzenie pozycji, zasada 50 posunięć i niewystarczający materiał kończą grę remisem. Każda figura przesuwa się tweenem z biblioteki tweener. Widok (V) zamienia planszę 2D z 2010 roku na 3D, z dwoma zestawami figur na tej planszy: kształty zestawu Khronos „A Beautiful Game” (CC BY 4.0, autorzy Moeen Sayed i Mujtaba Sayed) albo figury toczone przez samą grę, czyli profile obrócone wokół osi; oba dostają jedną teksturę marmuru, rysowaną przez grę i owiniętą wokół całej figury. Przeciągnij, aby obrócić planszę, przewiń lub uszczypnij, aby przybliżyć. Przy dwóch graczach lub dwóch komputerach kamera przelatuje nad planszą na stronę, która ma ruch, co też jest tweenem, a komputer zaczyna myśleć dopiero, gdy kamera wyląduje.',
         },
       },
       {
         name: 'tweener_demo',
         title: { en: 'Tweener', pl: 'Tweener' },
         text: {
-          en: 'The animation library of RealChess on its own. Curves: each of the 31 easings animates a value while a linear tween moves the time axis, ' +
-            'and the plot is drawn from what the library writes, frame by frame; tap a curve to open it in the Point view. Point: tap to send a point there with the chosen easing, ' +
-            'next to the same trip done linearly. Source: sandbox/tweener.',
-          pl: 'Biblioteka animacji z RealChess osobno. Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; ' +
-            'wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce; dotknij krzywej, aby otworzyć ją w widoku Punkt. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, ' +
-            'obok tej samej drogi pokonanej liniowo. Kod: sandbox/tweener.',
+          en: 'The animation library of RealChess on its own: its 31 easings plotted live, and a point to send across the screen with any of them.',
+          pl: 'Biblioteka animacji z RealChess osobno: jej 31 funkcji wygładzania rysowanych na żywo i punkt, który można wysłać przez ekran dowolną z nich.',
         },
         about: {
-          en: 'tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
-          pl: 'tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
+          en: 'Curves: each of the 31 easings animates a value while a linear tween moves the time axis, and the plot is drawn from what the library writes, frame by frame; tap a curve to open it in the Point view. Point: tap to send a point there with the chosen easing, next to the same trip done linearly. tweener keeps a list of tweens. Every frame it moves each one to the current time, writes the eased value into the int, float or double it was given and, when the time is up, sets the exact end value and calls the callback, which may start the next tween. The easings are the classic equations of Robert Penner. The clock counts milliseconds since the start in double precision, so long sessions don\'t judder.',
+          pl: 'Krzywe: każda z 31 funkcji animuje wartość, a liniowy tween przesuwa oś czasu; wykres powstaje z tego, co biblioteka zapisuje, klatka po klatce; dotknij krzywej, aby otworzyć ją w widoku Punkt. Punkt: dotknij, aby wysłać tam punkt z wybraną funkcją, obok tej samej drogi pokonanej liniowo. tweener trzyma listę tweenów. Co klatkę przesuwa każdy z nich do bieżącego czasu, zapisuje wygładzoną wartość do podanej zmiennej int, float lub double, a gdy czas minie, ustawia dokładną wartość końcową i wywołuje funkcję zwrotną, która może uruchomić kolejny tween. Funkcje wygładzania to klasyczne wzory Roberta Pennera. Zegar liczy milisekundy od startu w podwójnej precyzji, więc animacje nie drgają nawet po wielu godzinach.',
         },
       },
     ],
@@ -382,7 +374,7 @@ const DEMO_GROUPS = [
         },
         about: {
           en: 'Each point of the cloud is a gaussian blob. The blobs are sorted from the back to the front every frame, so the nearer ones cover the farther ones. Every blob has a normal, the direction out of the center with a small random tilt, and its brightness follows the angle between that normal and the light: the side facing the light is bright, the far side dark. As an extra, the shading can follow the path of the light instead: the points are counted in a coarse grid, and a blob is darker the more cloud lies between it and the light.',
-          pl: 'Każdy punkt chmury to gaussowski rozmyty blob. Co klatkę bloby są sortowane od tyłu do przodu, więc bliższe zakrywają dalsze. Każdy blob ma normalną, kierunek od środka z małym losowym odchyleniem, a jego jasność zależy od kąta między tą normalną a światłem: strona zwrócona do światła jest jasna, druga ciemna. Dodatkowo cieniowanie może iść za drogą światła: punkty są zliczane w zgrubnej siatce i blob jest tym ciemniejszy, im więcej chmury leży między nim a światłem.',
+          pl: 'Każdy punkt chmury to rozmyta gaussowska plama. Co klatkę plamy są sortowane od tyłu do przodu, więc bliższe zakrywają dalsze. Każda plama ma normalną, kierunek od środka z małym losowym odchyleniem, a jej jasność zależy od kąta między tą normalną a światłem: strona zwrócona do światła jest jasna, druga ciemna. Dodatkowo cieniowanie może iść za drogą światła: punkty są zliczane w rzadkiej siatce i plama jest tym ciemniejsza, im więcej chmury leży między nią a światłem.',
         },
       },
     ],
@@ -413,7 +405,7 @@ const DEMO_GROUPS = [
   },
   {
     id: 'wolf',
-    title: { en: 'Raycaster and voxels (2023 to 2025)', pl: 'Raycaster i woksele (2023 – 2025)' },
+    title: { en: 'Raycaster and voxels (2023 to 2026)', pl: 'Raycaster i woksele (2023 – 2026)' },
     intro: {
       en: 'A raycaster in the style of early 1990s shooters, written from scratch in C++ on SDL3. ' +
         'It reads the Wolfenstein 3D file formats, here filled with walls, sprites and maps that a script of mine generates.',
@@ -475,7 +467,7 @@ const DEMO_GROUPS = [
     intro: {
       en: 'A program that learns a game by playing it, with nothing in its code that says how to play. ' +
         'The repository explains both methods step by step, for a reader who has never dealt with machine learning.',
-      pl: 'Program, który uczy się gry, grając w nią, bez żadnej linii kodu mówiącej, jak grać. ' +
+      pl: 'Program, który uczy się gry, grając w nią, bez ani jednej linijki kodu mówiącej, jak grać. ' +
         'Repozytorium objaśnia obie metody krok po kroku, dla kogoś, kto nie miał do czynienia z uczeniem maszynowym.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/ai/ai_pong',
@@ -518,7 +510,7 @@ const DEMO_GROUPS = [
         },
         about: {
           en: 'The path tracer gives every path of light one wavelength. At each surface it is reflected or refracted with the probability the Fresnel equations give, totally reflected where Snell\'s law has no answer, and refracted by the index of its own wavelength (Cauchy\'s formula from the index and the Abbe number of the material), so white light splits into colours; the colours are put together with the CIE colour matching functions. In turbid glass light is scattered after a random distance; in graded glass the index grows towards the inside and the ray bends on its way. Frames add up while nothing changes, so the picture is noisy for a moment after every change. The ray tree is fast and without noise: for a few wavelengths it splits the ray at every surface and follows both parts.',
-          pl: 'Śledzenie ścieżek daje każdej ścieżce światła jedną długość fali. Na każdej powierzchni światło odbija się albo załamuje z prawdopodobieństwem z równań Fresnela, odbija się całkowicie tam, gdzie prawo Snelliusa nie ma rozwiązania, i załamuje ze współczynnikiem swojej długości fali (wzór Cauchy\'ego z współczynnika załamania i liczby Abbego materiału), więc białe światło rozszczepia się na kolory; kolory są składane funkcjami dopasowania barw CIE. W mętnym szkle światło jest rozpraszane po losowej drodze; w szkle gradientowym współczynnik rośnie w głąb i promień zakrzywia się po drodze. Klatki się sumują, dopóki nic się nie zmienia, więc po każdej zmianie obraz przez chwilę szumi. Drzewo promieni jest szybkie i bez szumu: dla kilku długości fali rozdziela promień na każdej powierzchni i śledzi obie części.',
+          pl: 'Śledzenie ścieżek daje każdej ścieżce światła jedną długość fali. Na każdej powierzchni światło odbija się albo załamuje z prawdopodobieństwem z równań Fresnela, odbija się całkowicie tam, gdzie prawo Snelliusa nie ma rozwiązania, i załamuje ze współczynnikiem swojej długości fali (wzór Cauchy\'ego ze współczynnika załamania i liczby Abbego materiału), więc białe światło rozszczepia się na kolory; kolory są składane funkcjami dopasowania barw CIE. W mętnym szkle światło jest rozpraszane po losowej drodze; w szkle gradientowym współczynnik rośnie w głąb i promień zakrzywia się po drodze. Klatki się sumują, dopóki nic się nie zmienia, więc po każdej zmianie obraz przez chwilę szumi. Drzewo promieni jest szybkie i bez szumu: dla kilku długości fali rozdziela promień na każdej powierzchni i śledzi obie części.',
         },
       },
     ],
@@ -787,7 +779,7 @@ const CONTROL_NAMES_PL = {
   'Learning rate': 'Tempo uczenia',
   'Letters': 'Litery',
   'Light height': 'Wysokość światła',
-  'Light speed': 'Prędkość światła',
+  'Light speed': 'Prędkość obrotu światła',
   'Light turns by itself': 'Światło krąży samo',
   'Lines through the cell': 'Linie przez pole',
   'Makes new cities': 'Tworzy nowe miasta',
