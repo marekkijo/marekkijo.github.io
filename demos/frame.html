@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="robots" content="noindex">
+  <title>Demo</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    /* SDL sizes the drawing buffer from the CSS size of the canvas, so the canvas fills the frame. */
+    #canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none;
+              -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    /* Where the left thumb landed and where it is now, for demos that are walked through. */
+    .stick { position: fixed; pointer-events: none; border-radius: 50%; display: none; }
+    #stick-base { width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 2px solid rgba(255, 255, 255, .35);
+                  background: rgba(255, 255, 255, .06); }
+    #stick-knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(124, 183, 255, .6); }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="-1"></canvas>
+  <div class="stick" id="stick-base"></div>
+  <div class="stick" id="stick-knob"></div>
+  <script>
+    // The page of one running demo: a canvas and the WebAssembly module. It lives in an iframe of index.html, so
+    // that leaving a demo throws away everything it allocated. It talks to that page with messages:
+    //   out: {type: 'progress', text}, {type: 'describe', json}, {type: 'state', json}, {type: 'error', text},
+    //        {type: 'key', code, down} (for the keyboard picture), {type: 'used', pointer} (a click or a touch)
+    //   in:  {type: 'set', index, value}, {type: 'trigger', index}, {type: 'key', code, key, keyCode, down}
+    const name = new URLSearchParams(location.search).get('d') || '';
+    const canvas = document.getElementById('canvas');
+    const post = (message) => { if (window.parent !== window) window.parent.postMessage(message, location.origin); };
+
+    if (!/^[a-z0-9_]+$/.test(name)) {
+      post({ type: 'error', text: 'Unknown demo.' });
+    } else {
+      canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+      canvas.addEventListener('webglcontextlost', (event) => {
+        event.preventDefault();
+        post({ type: 'error', text: 'The WebGL context was lost. Reload the page.' });
+      });
+      window.addEventListener('pointerdown', (event) => { window.focus(); post({ type: 'used', pointer: event.pointerType }); });
+      for (const type of ['keydown', 'keyup']) {
+        window.addEventListener(type, (event) => post({ type: 'key', code: event.code, down: type === 'keydown' }));
+      }
+      window.onerror = (message) => post({ type: 'error', text: String(message) });
+
+      var Module = {
+        canvas,
+        locateFile: (path) => `${name}/${path}`,
+        print: (text) => console.log(text),
+        printErr: (text) => console.warn(text),
+        setStatus: (text) => post({ type: 'progress', text }),
+        demo: {
+          describe: (json) => { walkHints(JSON.parse(json)); post({ type: 'describe', json }); },
+          state: (json) => post({ type: 'state', json }),
+        },
+      };
+
+      window.addEventListener('message', (event) => {
+        if (event.origin !== location.origin || !event.data) return;
+        const message = event.data;
+        if (message.type === 'set' && Module._demo_set) {
+          Module._demo_set(message.index, message.value);
+        } else if (message.type === 'trigger' && Module._demo_trigger) {
+          Module._demo_trigger(message.index);
+        } else if (message.type === 'key') {
+          // Keys pressed while the page around has the focus; SDL listens on this window.
+          window.dispatchEvent(new KeyboardEvent(message.down ? 'keydown' : 'keyup',
+            { code: message.code, key: message.key, keyCode: message.keyCode, which: message.keyCode, bubbles: true, cancelable: true }));
+        }
+      });
+
+      const script = document.createElement('script');
+      script.src = `${name}/${name}.js`;
+      script.onerror = () => post({ type: 'error', text: 'This demo could not be loaded.' });
+      document.body.appendChild(script);
+    }
+
+    // The demo reads the touches itself; this only draws the stick under the left thumb.
+    function walkHints(description) {
+      if (!description.pointer.some((entry) => entry.input === 'walk')) return;
+      const base = document.getElementById('stick-base');
+      const knob = document.getElementById('stick-knob');
+      const radius = 56;
+      let finger = null;
+      let origin = null;
+      const place = (element, x, y) => { element.style.left = `${x}px`; element.style.top = `${y}px`; };
+      canvas.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || finger !== null || event.clientX >= innerWidth / 2) return;
+        finger = event.pointerId;
+        origin = [event.clientX, event.clientY];
+        place(base, ...origin);
+        place(knob, ...origin);
+        base.style.display = knob.style.display = 'block';
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== finger) return;
+        let dx = event.clientX - origin[0];
+        let dy = event.clientY - origin[1];
+        const length = Math.hypot(dx, dy);
+        if (length > radius) { dx *= radius / length; dy *= radius / length; }
+        place(knob, origin[0] + dx, origin[1] + dy);
+      });
+      const release = (event) => {
+        if (event.pointerId !== finger) return;
+        finger = null;
+        base.style.display = knob.style.display = 'none';
+      };
+      canvas.addEventListener('pointerup', release);
+      canvas.addEventListener('pointercancel', release);
+    }
+  </script>
+</body>
+</html>
