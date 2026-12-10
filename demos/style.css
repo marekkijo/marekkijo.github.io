@@ -193,7 +193,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .options { display: flex; flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 9px; padding: 2px; background: var(--bg-2); }
 .options button {
   flex: 1 1 auto; min-width: 0; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 7px;
-  font: 500 13px/1.2 inherit; padding: 7px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 500 13px/1.2 inherit; padding: 7px 4px; overflow-wrap: anywhere;
 }
 .options button[aria-pressed="true"] { background: var(--accent); color: #0d1117; font-weight: 600; }
 .control select {

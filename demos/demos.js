@@ -395,8 +395,8 @@ const CONTROL_NAMES_PL = {
   // Tweener
   'View': 'Widok',
   '2D (2010)': '2D (2010)',
-  '3D: Khronos set': '3D: zestaw Khronos',
-  '3D: turned pieces': '3D: figury toczone',
+  '3D: Khronos set': '3D: Khronos',
+  '3D: turned pieces': '3D: toczone',
   'Curves': 'Krzywe',
   'Point': 'Punkt',
   'Easing': 'Funkcja',
