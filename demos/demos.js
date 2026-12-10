@@ -1,5 +1,6 @@
 // The demos on this page and what each one says about itself, in English and in Polish.
 // A demo names its own controls (in English) when it starts; CONTROL_NAMES_PL translates them.
+// A group may name the demo whose picture stands for it (cover), and a group or a demo a video of the original.
 const DEMO_GROUPS = [
   {
     id: 'msc',
@@ -90,6 +91,7 @@ const DEMO_GROUPS = [
       {
         name: 'msc_depth_of_field',
         title: { en: 'Depth of field', pl: 'Głębia ostrości' },
+        video: 'https://www.youtube.com/watch?v=yHDxmXjkPzA',
         text: {
           en: 'A separable blur whose width follows the distance from the focal plane, in four scenes inside a cube map they reflect.',
           pl: 'Rozmycie separowalne, którego szerokość zależy od odległości od płaszczyzny ostrości, w czterech scenach wewnątrz odbijanej przez nie mapy sześciennej.',
@@ -163,6 +165,7 @@ const DEMO_GROUPS = [
         'Tutaj są napisane od nowa: te same obrazy i ta sama matematyka, na WebGL 2 z shaderami, ze sterowaniem działającym też na telefonie.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/retro2006',
+    cover: 'retro_003_solar_system',
     demos: [
       {
         name: 'retro_001_shapes',
@@ -306,6 +309,7 @@ const DEMO_GROUPS = [
       {
         name: 'real_chess',
         title: { en: 'RealChess', pl: 'RealChess' },
+        video: 'https://www.youtube.com/watch?v=Rn1jwKUvlRA',
         text: {
           en: 'Chess against the computer, the computer against itself, or two players, with every move animated by tweener. ' +
             'On the 2D board of 2010 or in 3D, with two sets of pieces.',
