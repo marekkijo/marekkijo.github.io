@@ -42,7 +42,8 @@
       'job.tomtom.meta': 'Łódź · 2016 – 2019',
       'job.tomtom.body':
         '<li>Wieloplatformowe renderowanie map w C++ i OpenGL ES 3.0 na Androida, iOS i desktop.</li>' +
-        '<li>Usługa w chmurze składająca kafelki map w locie.</li>',
+        '<li>Usługa w chmurze składająca kafelki map w locie.</li>' +
+        '<li>Projekt renderowania zdobył później <a href="https://www.tiobe.com/news/item/qa-award-2021-q4/">nagrodę jakości oprogramowania TIOBE</a> dla projektów średniej wielkości (Q4 2021).</li>',
       'job.samsung.meta': 'Łódź · 2013 – 2016',
       'job.samsung.body':
         '<li>OpenGL ES 3.x w symulatorze GPU i sterowniku trybu użytkownika.</li>' +
