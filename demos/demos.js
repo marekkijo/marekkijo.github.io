@@ -337,10 +337,10 @@ const DEMO_GROUPS = [
   },
   {
     id: 'tictactoe3d',
-    title: { en: 'TicTacToe 3D (rebuilt)', pl: 'Kółko i krzyżyk 3D (rekonstrukcja)' },
+    title: { en: 'TicTacToe 3D (c. 2006 to 2009, rebuilt)', pl: 'Kółko i krzyżyk 3D (ok. 2006 – 2009, rekonstrukcja)' },
     intro: {
-      en: 'Noughts and crosses in a cube, which I wrote in OpenGL years ago. Only a video is left, so this is a rebuild from it and from what I remember.',
-      pl: 'Kółko i krzyżyk w sześcianie, które napisałem w OpenGL lata temu. Został tylko film, więc to rekonstrukcja z niego i z tego, co pamiętam.',
+      en: 'Noughts and crosses in a cube, which I wrote in OpenGL as a student, sometime between 2006 and 2009. Only a video is left, so this is a rebuild from it and from what I remember.',
+      pl: 'Kółko i krzyżyk w sześcianie, które napisałem w OpenGL na studiach, gdzieś między 2006 a 2009 rokiem. Został tylko film, więc to rekonstrukcja z niego i z tego, co pamiętam.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/tictactoe3d',
     video: 'https://www.youtube.com/watch?v=dIpI1zB4uWA',
@@ -361,10 +361,10 @@ const DEMO_GROUPS = [
   },
   {
     id: 'clouds',
-    title: { en: 'Clouds (rebuilt)', pl: 'Chmury (rekonstrukcja)' },
+    title: { en: 'Clouds (c. 2006 to 2009, rebuilt)', pl: 'Chmury (ok. 2006 – 2009, rekonstrukcja)' },
     intro: {
-      en: 'A quite amateur experiment from long ago: a cloud as I imagined it could be done, thought up without the papers that already described it. A proof of concept, rebuilt from a video.',
-      pl: 'Całkiem amatorski eksperyment sprzed lat: chmura tak, jak wyobrażałem sobie, że da się ją zrobić, wymyślona bez prac, które już to opisywały. Proof of concept, odtworzony z filmu.',
+      en: 'A quite amateur experiment from my student years, sometime between 2006 and 2009: a cloud as I imagined it could be done, thought up without the papers that already described it. A proof of concept, rebuilt from a video.',
+      pl: 'Całkiem amatorski eksperyment z czasów studiów, gdzieś między 2006 a 2009 rokiem: chmura tak, jak wyobrażałem sobie, że da się ją zrobić, wymyślona bez prac, które już to opisywały. Proof of concept, odtworzony z filmu.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/clouds',
     video: 'https://www.youtube.com/watch?v=2GSG4ZeNZnM',
@@ -385,10 +385,10 @@ const DEMO_GROUPS = [
   },
   {
     id: 'tsp',
-    title: { en: 'Travelling salesman (rebuilt)', pl: 'Problem komiwojażera (rekonstrukcja)' },
+    title: { en: 'Travelling salesman (c. 2006 to 2009, rebuilt)', pl: 'Problem komiwojażera (ok. 2006 – 2009, rekonstrukcja)' },
     intro: {
-      en: 'The travelling salesman problem solved by an artificial neural network, which I wrote years ago. Only a video is left, so this is a rebuild.',
-      pl: 'Problem komiwojażera rozwiązywany siecią neuronową, którą napisałem lata temu. Został tylko film, więc to rekonstrukcja.',
+      en: 'The travelling salesman problem solved by an artificial neural network, which I wrote as a student, sometime between 2006 and 2009. Only a video is left, so this is a rebuild.',
+      pl: 'Problem komiwojażera rozwiązywany siecią neuronową, którą napisałem na studiach, gdzieś między 2006 a 2009 rokiem. Został tylko film, więc to rekonstrukcja.',
     },
     source: 'https://github.com/marekkijo/sandbox/tree/main/tsp',
     video: 'https://www.youtube.com/watch?v=L7lmUd2WyWg',
