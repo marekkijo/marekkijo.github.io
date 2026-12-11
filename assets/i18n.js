@@ -15,22 +15,22 @@
       'pr.archive.text': 'Filmy z moich programów, rendery z 3ds Max z 2002 roku, mapy do Half-Life i moja strona z 2005 roku.',
       'hero.eyebrow': 'Staff Software Engineer',
       'hero.title': 'C++ i grafika czasu rzeczywistego',
-      'hero.summary': 'Ponad 17 lat z C++, głównie wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly.',
+      'hero.summary': 'Ponad 20 lat programowania, z czego około 18 zawodowo, głównie C++ wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly.',
       'hero.where': 'Monachium, Niemcy',
       'hero.demos': 'Dema graficzne',
-      'stats.cpp': 'lat z C++',
+      'stats.cpp': 'lat programowania',
       'stats.graphics': 'grafika zawodowo od',
       'stats.ad': 'lat w jeździe autonomicznej',
       'stats.demos': 'dem działających w przeglądarce',
       'h.experience': 'Doświadczenie',
-      'job.cariad2.meta': 'Monachium · od 2022',
+      'job.cariad2.meta': 'Monachium · od 2023',
       'job.cariad2.body':
         '<li>Wizualizacja i symulacja dla jazdy autonomicznej.</li>' +
         '<li>Zdalne renderowanie strumieniowane do przeglądarki przez WebRTC.</li>' +
         '<li>Przeglądarka i edytor map HD Lanelet2 w przeglądarce (Dear ImGui, Magnum, WebAssembly).</li>' +
         '<li>Edytor scenariuszy ASAM OpenSCENARIO DSL w Unity.</li>' +
         '<li>Implementacja i rozwój rozszerzenia VS Code do pracy ze scenariuszami symulacji zapisanymi w DSL.</li>',
-      'job.argo.meta': 'Monachium · 2022',
+      'job.argo.meta': 'Monachium · 2022 – 2023',
       'job.argo.body':
         '<li>Wizualizacja diagnostyczna systemu jazdy autonomicznej w C++, Dear ImGui i Magnum.</li>' +
         '<li>Kierowanie jej przeniesieniem do przeglądarki z użyciem WebAssembly i WebRTC.</li>',
