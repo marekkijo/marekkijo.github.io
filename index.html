@@ -219,7 +219,8 @@
   <script src="demos/demos.js"></script>
   <script>
     // The projects section is built from the list of demos of the gallery, so the two cannot drift apart.
-    // Each video of an original program is paired with the demo that runs on this site.
+    // Each video of an original program is paired with the demo that runs on this site, or with its source
+    // code when it cannot run in a browser.
     const VIDEOS = [
       ['AmnGyBpe4eE', 'glow', { en: 'Glow', pl: 'Glow' }],
       ['g-nHMmEKCKo', 'metaballs', { en: 'Metaballs', pl: 'Metaballs' }],
@@ -228,12 +229,14 @@
       ['dIpI1zB4uWA', 'tictactoe3d', { en: 'TicTacToe 3D', pl: 'Kółko i krzyżyk 3D' }],
       ['2GSG4ZeNZnM', 'clouds', { en: 'Cloud simulation', pl: 'Symulacja chmur' }],
       ['L7lmUd2WyWg', 'tsp', { en: 'Travelling salesman with a neural network', pl: 'Problem komiwojażera z siecią neuronową' }],
+      ['HWlfS1TaGaE', { source: 'https://github.com/marekkijo/sandbox/tree/main/streaming' },
+        { en: 'Streaming a live OpenGL application over WebRTC', pl: 'Streaming aplikacji OpenGL na żywo przez WebRTC' }],
     ];
     const WORDS = {
-      en: { count: (n) => (n === 1 ? '1 demo' : `${n} demos`), run: 'Run it here', watch: 'YouTube', watchLabel: 'watch on YouTube' },
+      en: { count: (n) => (n === 1 ? '1 demo' : `${n} demos`), run: 'Run it here', source: 'Source code', watch: 'YouTube', watchLabel: 'watch on YouTube' },
       pl: {
         count: (n) => (n === 1 ? '1 demo' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} dema` : `${n} dem`),
-        run: 'Uruchom tutaj', watch: 'YouTube', watchLabel: 'zobacz na YouTube',
+        run: 'Uruchom tutaj', source: 'Kod źródłowy', watch: 'YouTube', watchLabel: 'zobacz na YouTube',
       },
     };
     const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.500z"/></svg>';
@@ -278,7 +281,9 @@
           make('div', { class: 'body' },
             make('h3', { text: pick(title) }),
             make('div', { class: 'actions' },
-              make('a', { class: 'btn small primary', href: `demos/#/${demo}`, text: words.run }),
+              typeof demo === 'string'
+                ? make('a', { class: 'btn small primary', href: `demos/#/${demo}`, text: words.run })
+                : make('a', { class: 'btn small primary', href: demo.source, text: words.source }),
               make('a', { class: 'btn small', href: video, text: words.watch }))));
       }));
     };
