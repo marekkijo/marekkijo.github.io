@@ -398,8 +398,8 @@ const DEMO_GROUPS = [
         name: 'clouds',
         title: { en: 'Clouds', pl: 'Chmury' },
         text: {
-          en: 'A cloud of blurred sprites lit by a light that turns around it, or a whole cloudy sky in six kinds. The left button turns the clouds, the right one the light, both buttons the whole scene.',
-          pl: 'Chmura z rozmytych sprite\'ów oświetlona światłem, które krąży wokół niej, albo całe zachmurzone niebo w sześciu odmianach. Lewy przycisk obraca chmury, prawy światło, oba przyciski całą scenę.',
+          en: 'A cloud of blurred sprites lit by a light that turns around it, or a whole cloudy sky in six kinds. With one cloud the left button turns the cloud, the right one the light, both buttons the whole scene. In the cloudy sky you fly through the clouds: drag to look around, W A S D or the arrows to fly, Q and E to go down and up.',
+          pl: 'Chmura z rozmytych sprite\'ów oświetlona światłem, które krąży wokół niej, albo całe zachmurzone niebo w sześciu odmianach. Przy jednej chmurze lewy przycisk obraca chmurę, prawy światło, oba przyciski całą scenę. W zachmurzonym niebie lecisz między chmurami: przeciąganie to rozglądanie się, W A S D lub strzałki to lot, Q i E w dół i w górę.',
         },
         about: {
           en: 'Each point of the cloud is a gaussian blob. The blobs are sorted from the back to the front every frame, so the nearer ones cover the farther ones. Every blob has a normal, the direction out of the center with a small random tilt, and its brightness follows the angle between that normal and the light: the side facing the light is bright, the far side dark. As an extra, the shading can follow the path of the light instead: the points are counted in a coarse grid, and a blob is darker the more cloud lies between it and the light. The cloudy sky spreads many clouds over a wide layer: scattered cumulus, cloud streets, a mackerel sky, a broken layer, an overcast one or streaks of cirrus; there the normals point out of the middle of each cloud.',
@@ -970,6 +970,12 @@ const CONTROL_NAMES_PL = {
   'Reset the view': 'Widok od nowa',
   'Turn the clouds': 'Obrót chmur',
   'Turn the whole scene': 'Obrót całej sceny',
+  'Turn the cloud / look around (cloudy sky)': 'Obrót chmury / rozglądanie się (zachmurzone niebo)',
+  'Turn the whole scene (one cloud)': 'Obrót całej sceny (jedna chmura)',
+  'Zoom / fly forward (cloudy sky)': 'Przybliżenie / lot do przodu (zachmurzone niebo)',
+  'Fly (cloudy sky)': 'Lot (zachmurzone niebo)',
+  'Down / up (cloudy sky)': 'W dół / w górę (zachmurzone niebo)',
+  'Flying speed': 'Prędkość lotu',
   'All boards': 'Wszystkie plansze',
   'Author': 'Autor',
   'Turn the cube': 'Obrót sześcianu',
