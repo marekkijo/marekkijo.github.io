@@ -42,4 +42,18 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://marekkijo.github.io/archive/?lang=pl"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marekkijo.github.io/archive/"/>
   </url>
+  <url>
+    <loc>https://marekkijo.github.io/7zip-mac/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marekkijo.github.io/7zip-mac/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://marekkijo.github.io/7zip-mac/?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marekkijo.github.io/7zip-mac/"/>
+  </url>
+  <url>
+    <loc>https://marekkijo.github.io/7zip-mac/?lang=pl</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marekkijo.github.io/7zip-mac/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://marekkijo.github.io/7zip-mac/?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marekkijo.github.io/7zip-mac/"/>
+  </url>
 </urlset>

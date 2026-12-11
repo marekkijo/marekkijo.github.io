@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7-Zip for macOS · a native Mac version of the 7-Zip File Manager</title>
+  <meta name="description" content="7-Zip for macOS: free, open-source, native Mac version of the 7-Zip File Manager. Look inside archives before you extract, edit files in place, Finder menu, checksums, all 7-Zip formats. By Marek Kijo.">
+  <meta name="color-scheme" content="dark">
+  <link rel="alternate" hreflang="en" href="https://marekkijo.github.io/7zip-mac/">
+  <link rel="alternate" hreflang="pl" href="https://marekkijo.github.io/7zip-mac/?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://marekkijo.github.io/7zip-mac/">
+  <script>
+    // The canonical address follows the language: /7zip-mac/ is English, ?lang=pl is Polish.
+    {
+      const canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = 'https://marekkijo.github.io/7zip-mac/' + (new URLSearchParams(location.search).get('lang') === 'pl' ? '?lang=pl' : '');
+      document.head.appendChild(canonical);
+    }
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marek Kijo">
+  <meta property="og:title" content="7-Zip for macOS">
+  <meta property="og:description" content="The 7-Zip File Manager, made native for the Mac. Look inside an archive before you extract it. Free and open source.">
+  <meta property="og:url" content="https://marekkijo.github.io/7zip-mac/">
+  <meta property="og:image" content="https://marekkijo.github.io/7zip-mac/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "7-Zip for macOS",
+    "description": "Unofficial native macOS version of the 7-Zip File Manager: browse, preview, edit and repack archives, with the 7-Zip engine underneath.",
+    "url": "https://marekkijo.github.io/7zip-mac/",
+    "downloadUrl": "https://github.com/marekkijo/7zip-mac/releases/latest",
+    "codeRepository": "https://github.com/marekkijo/7zip-mac",
+    "image": "https://marekkijo.github.io/7zip-mac/img/archive-window.jpg",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14 or later",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Marek Kijo", "url": "https://marekkijo.github.io/" }
+  }
+  </script>
+  <link rel="icon" href="img/icon.png">
+  <link rel="stylesheet" href="../assets/cv.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="strings.js"></script>
+  <script src="../assets/i18n.js" defer></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Marek Kijo</a>
+      <nav>
+        <a href="#why" data-i18n="z.nav.why">Why</a>
+        <a href="#features" data-i18n="z.nav.features">Features</a>
+        <a href="#screenshots" data-i18n="z.nav.shots">Screenshots</a>
+        <a href="#install" data-i18n="z.nav.install">Install</a>
+        <a href="../" data-i18n="z.nav.home">Home</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="z-hero">
+    <div class="wrap">
+      <img class="z-icon" src="img/icon.png" alt="" width="96" height="96">
+      <p class="eyebrow" data-i18n="z.eyebrow">Open source · macOS 14+ · Apple silicon and Intel</p>
+      <h1>7-Zip <span data-i18n="z.forMac">for macOS</span></h1>
+      <p class="z-lead" data-i18n="z.lead">The 7-Zip File Manager, made native for the Mac. Look inside an archive before you extract it. Browse, preview, edit and repack, with the 7-Zip engine underneath.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/marekkijo/7zip-mac/releases/latest" data-i18n="z.download">Download the beta</a>
+        <a class="btn" href="https://github.com/marekkijo/7zip-mac"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="z.source">Source on GitHub</span></a>
+      </div>
+      <p class="z-small" data-i18n="z.free">Free, GPL-3.0. Unofficial: not affiliated with 7-zip.org or Igor Pavlov; all archive work is done by his 7-Zip engine.</p>
+    </div>
+    <div class="z-shot wrap">
+      <a href="img/archive-window.jpg"><img src="img/archive-window.jpg" alt="An archive open in 7-Zip for macOS: folders and files with size, packed size, modification date, CRC and compression method" width="1600" height="839"></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="why">
+      <div class="wrap">
+        <h2 data-i18n="z.nav.why">Why</h2>
+        <p class="z-text" data-i18n="z.why">On the Mac, double-clicking an archive usually unpacks it straight away: that is what the built-in Archive Utility does. On Windows, 7-Zip opens the archive first, lets you look inside, take only what you need and change it. I missed that, so I built it: a Mac app that follows 7-Zip's own File Manager and dialogs and feels at home next to Finder.</p>
+        <div class="z-points">
+          <div class="z-point"><h3 data-i18n="z.p1.t">Look before you extract</h3><p data-i18n="z.p1.p">Double-click any archive and browse it like a folder: sizes, packed sizes, dates, CRC, method, encryption. Archives inside archives open in place.</p></div>
+          <div class="z-point"><h3 data-i18n="z.p2.t">Work inside the archive</h3><p data-i18n="z.p2.p">Quick Look with Space, drag files out to Finder or in from it, rename, delete, new folder. Edit a file in any app, press ⌘S, and it goes back into the archive, through every parent archive up to the file on disk.</p></div>
+          <div class="z-point"><h3 data-i18n="z.p3.t">The 7-Zip dialogs you know</h3><p data-i18n="z.p3.p">Add to Archive with format, level, method, dictionary, word size, solid blocks, threads, volumes and AES-256. Extract with path and overwrite modes.</p></div>
+          <div class="z-point"><h3 data-i18n="z.p4.t">Right in Finder</h3><p data-i18n="z.p4.p">A 7-Zip submenu in Finder's right-click menu: Extract Here, Extract to "name/", Add to "name.7z", Compress and email, CRC SHA and more, without opening the app.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2 data-i18n="z.nav.features">Features</h2>
+        <div class="z-grid">
+          <div class="z-card"><h3 data-i18n="z.f1.t">Every 7-Zip format</h3><p data-i18n="z.f1.p">7z, zip, rar (read), tar, gz, bz2, xz, zst, iso, dmg, wim, cab, msi, deb, rpm, split volumes and many more, each with its own document icon in Finder.</p></div>
+          <div class="z-card"><h3 data-i18n="z.f2.t">Checksums</h3><p data-i18n="z.f2.p">CRC-32 to SHA-512, SHA3 and BLAKE2sp. Create a .sha256 file and double-click it later to check every listed file; a changed one stands out.</p></div>
+          <div class="z-card"><h3 data-i18n="z.f3.t">Passwords and encryption</h3><p data-i18n="z.f3.p">AES-256 for 7z and zip, encrypted file names, password prompts when opening or extracting; header encryption stays on after edits.</p></div>
+          <div class="z-card"><h3 data-i18n="z.f4.t">Native Mac app</h3><p data-i18n="z.f4.p">Swift, SwiftUI and AppKit. Finder-like menus and keys, dark mode, Quick Look, a customizable toolbar, about 90 languages from the 7-Zip translations.</p></div>
+          <div class="z-card"><h3 data-i18n="z.f5.t">Safe by default</h3><p data-i18n="z.f5.p">Files extracted from a downloaded archive keep the quarantine flag. Optional: move the archive to the Trash after a clean extraction, skip macOS junk files when compressing.</p></div>
+          <div class="z-card"><h3 data-i18n="z.f6.t">Your look</h3><p data-i18n="z.f6.p">Nine Dock icon styles and nine sets of document icons, colored by format family: 7z green, zip yellow, rar purple, disk images silver.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="wrap">
+        <h2 data-i18n="z.nav.shots">Screenshots</h2>
+        <div class="z-gallery">
+          <figure><a href="img/finder-menu.jpg"><img src="img/finder-menu.jpg" alt="7-Zip submenu in Finder's context menu for an archive" loading="lazy" width="1200" height="860"></a><figcaption data-i18n="z.s1">Finder menu on an archive: open, extract, test and hash without opening the app.</figcaption></figure>
+          <figure><a href="img/finder-menu-files.jpg"><img src="img/finder-menu-files.jpg" alt="7-Zip submenu in Finder's context menu for a folder" loading="lazy" width="1200" height="901"></a><figcaption data-i18n="z.s2">Finder menu on files and folders: add to 7z or zip, compress and email, CRC SHA.</figcaption></figure>
+          <figure><a href="img/add-to-archive.jpg"><img src="img/add-to-archive.jpg" alt="Add to Archive dialog" loading="lazy" width="1200" height="960"></a><figcaption data-i18n="z.s3">Add to Archive: the Windows 7-Zip dialog, option for option.</figcaption></figure>
+          <figure><a href="img/checksum-report.jpg"><img src="img/checksum-report.jpg" alt="Checksum file verification report" loading="lazy" width="1200" height="833"></a><figcaption data-i18n="z.s4">Double-click a .sha256 file: every listed archive is checked, mismatches stand out.</figcaption></figure>
+          <figure><a href="img/checksum-files.jpg"><img src="img/checksum-files.jpg" alt="Checksum verification of regular files" loading="lazy" width="1200" height="920"></a><figcaption data-i18n="z.s5">Any files, not just archives: photos, PDFs, audio. A changed file is flagged at once.</figcaption></figure>
+          <figure><a href="img/settings-extraction.jpg"><img src="img/settings-extraction.jpg" alt="Settings: Extraction" loading="lazy" width="1200" height="1212"></a><figcaption data-i18n="z.s6">Settings: where files go, what double-click does, trash the archive after extracting.</figcaption></figure>
+          <figure><a href="img/settings-finder-menu.jpg"><img src="img/settings-finder-menu.jpg" alt="Settings: Finder Menu" loading="lazy" width="1200" height="1212"></a><figcaption data-i18n="z.s7">Finder menu: cascaded or flat, with or without icons, and which items to show.</figcaption></figure>
+          <figure><a href="img/settings-advanced.jpg"><img src="img/settings-advanced.jpg" alt="Settings: Advanced" loading="lazy" width="1200" height="997"></a><figcaption data-i18n="z.s8">Advanced: write edited files back automatically, skip macOS junk files.</figcaption></figure>
+        </div>
+        <div class="z-icons">
+          <img src="img/app-icons.webp" alt="Dock icon styles: Classic, Orange, Green, Light, Graphite, Dark, Blue, Purple, Glass" loading="lazy" width="1600" height="456">
+          <img src="img/document-icons.webp" alt="Document icons for .001, .dmg, .zip, .7z, .rar, .tar.gz, .cab and .sha256" loading="lazy" width="1400" height="417">
+        </div>
+      </div>
+    </section>
+
+    <section id="under-the-hood">
+      <div class="wrap">
+        <h2 data-i18n="z.nav.hood">Under the hood</h2>
+        <ul class="z-list">
+          <li data-i18n="z.h1">The app drives the 7-Zip command-line engine (<code>7zz</code>) and parses its output; the full build bundles it, the Lite build uses Homebrew's <code>sevenzip</code> and <code>unar</code> for RAR.</li>
+          <li data-i18n="z.h2">The Finder menu is a sandboxed Finder Sync extension. It never runs <code>7zz</code> itself: it hands the job to the app through a URL with a secret token, so web pages and other apps cannot trigger actions.</li>
+          <li data-i18n="z.h3">Files opened from an archive are watched; after a save the change is written back through the whole chain of nested archives, with one prompt, and the kind of repack decides whether it can happen automatically.</li>
+          <li data-i18n="z.h4">Written in Swift with SwiftUI and AppKit, about 12,000 lines, a universal binary for Apple silicon and Intel, built with XcodeGen and tested with XCTest.</li>
+        </ul>
+        <div class="z-chips chips"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>Finder Sync</span><span>Quick Look</span><span>7-Zip (7zz)</span><span>XcodeGen</span><span>XCTest</span><span>GPL-3.0</span></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2 data-i18n="z.nav.install">Install</h2>
+        <div class="z-install">
+          <div>
+            <p data-i18n="z.i1">Download the DMG from <a href="https://github.com/marekkijo/7zip-mac/releases/latest">GitHub Releases</a> and drag <b>7-Zip</b> to Applications. On first launch a short setup screen turns on the Finder menu and makes 7-Zip open your archives.</p>
+            <p data-i18n="z.i2">This is a beta: builds are not yet signed with an Apple Developer ID, so macOS blocks the first launch. Open it once, then choose <b>Open Anyway</b> in System Settings › Privacy &amp; Security. A Homebrew cask is coming with the first signed release.</p>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/marekkijo/7zip-mac/releases/latest" data-i18n="z.download">Download the beta</a>
+            <a class="btn" href="https://github.com/marekkijo/7zip-mac#readme" data-i18n="z.readme">Read the README</a>
+            <a class="btn" href="https://github.com/marekkijo/7zip-mac/issues" data-i18n="z.issues">Report an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Marek Kijo</span>
+      <a href="../" data-i18n="z.nav.home">Home</a>
+      <a href="https://github.com/marekkijo/7zip-mac">GitHub</a>
+      <a href="https://www.linkedin.com/in/marekkijo">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>
