@@ -280,8 +280,8 @@ const DEMO_GROUPS = [
         name: 'hl_maps',
         title: { en: 'Half-Life maps', pl: 'Mapy do Half-Life' },
         text: {
-          en: 'Nine maps in 3D, with their entities in colours of their kind and lines from every button and trigger to what it fires. Orbit around a map or fly through it from where the player starts; tap an entity to see what it is.',
-          pl: 'Dziewięć map w 3D, z encjami w kolorach ich rodzaju i liniami od każdego przycisku i triggera do tego, co uruchamia. Można krążyć wokół mapy albo przelecieć przez nią z miejsca startu gracza; kliknięcie encji pokazuje, czym jest.',
+          en: 'Eight maps in 3D, with their entities in colours of their kind and lines from every button and trigger to what it fires. Orbit around a map or fly through it from where the player starts; tap an entity to see what it is.',
+          pl: 'Osiem map w 3D, z encjami w kolorach ich rodzaju i liniami od każdego przycisku i triggera do tego, co uruchamia. Można krążyć wokół mapy albo przelecieć przez nią z miejsca startu gracza; kliknięcie encji pokazuje, czym jest.',
         },
         about: {
           en: 'A .map file is text: entities with key/value pairs, and brushes, each a convex solid written as the planes of its faces (three points each). The viewer turns every plane into a large square and cuts it by all the other planes of the brush; what is left is that face as a polygon. The textures belong to the game, so the faces are coloured by the texture name instead. Doors are blue, buttons cyan, triggers orange and see-through, characters red, weapons and ammunition yellow; the lines go from an entity to those whose name is its target. The light entities (switched off by default) are drawn in their own colour.',
@@ -567,7 +567,6 @@ const CONTROL_NAMES_PL = {
   'Down / up (fly)': 'W dół / w górę (lot)',
   'Buttons and doors on hinges (2002)': 'Przyciski i drzwi na zawiasach (2002)',
   'Rakieta: the rocket silo (2002)': 'Rakieta: silos rakietowy (2002)',
-  'The big one: 1600 brushes, 256 lights (2002)': 'Ta duża: 1600 brył, 256 świateł (2002)',
   'Every weapon, a scientist and a script (2002)': 'Cała broń, naukowiec i skrypt (2002)',
   'Two armies behind doors (2003)': 'Dwie armie za drzwiami (2003)',
   'Guards against soldiers (2003)': 'Strażnicy przeciw żołnierzom (2003)',
