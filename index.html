@@ -41,7 +41,7 @@
     "jobTitle": "Staff Software Engineer",
     "description": "C++ and real-time 3D graphics engineer: visualization for autonomous driving, graphics demos running in the browser.",
     "address": { "@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE" },
-    "knowsAbout": ["C++", "Computer graphics", "OpenGL", "WebAssembly", "Real-time rendering", "Visualization"],
+    "knowsAbout": ["C++", "Swift", "macOS apps", "Computer graphics", "OpenGL", "WebAssembly", "Real-time rendering", "Visualization"],
     "knowsLanguage": ["pl", "en"],
     "sameAs": [
       "https://github.com/marekkijo",
@@ -76,7 +76,7 @@
     <div class="wrap">
       <p class="eyebrow" data-i18n="hero.eyebrow">Staff Software Engineer</p>
       <h1>Marek Kijo <span data-i18n="hero.title">C++ and real-time graphics</span></h1>
-      <p class="summary" data-i18n="hero.summary">Over 20 years of programming, about 18 of them professionally, mostly C++ around real-time 3D: GPU drivers and WebGL at Samsung, map rendering at TomTom, and visualization, simulation and tooling for autonomous driving at Audi's AID, Argo AI and CARIAD. Lately a lot of it runs in the browser through WebAssembly.</p>
+      <p class="summary" data-i18n="hero.summary">Over 20 years of programming, about 18 of them professionally, mostly C++ around real-time 3D: GPU drivers and WebGL at Samsung, map rendering at TomTom, and visualization, simulation and tooling for autonomous driving at Audi's AID, Argo AI and CARIAD. Lately a lot of it runs in the browser through WebAssembly, and on the side I build <a href="#7zip-mac">7-Zip for macOS</a>, an open-source native Mac app.</p>
       <p class="where" data-i18n="hero.where">Munich, Germany</p>
       <div class="cta">
         <a class="btn primary" href="demos/" data-i18n="hero.demos">Graphics demos</a>
@@ -162,9 +162,9 @@
       <div class="wrap">
         <h2 data-i18n="h.skills">Skills</h2>
         <div class="skills">
-          <div class="skill"><h3 data-i18n="sk.lang">Programming languages</h3><div class="chips"><span>C++17</span><span data-i18n="sk.mt">Multithreading</span><span data-i18n="sk.ood">Object-oriented design</span><span>Python</span><span>C#</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.lang">Programming languages</h3><div class="chips"><span>C++17</span><span data-i18n="sk.mt">Multithreading</span><span data-i18n="sk.ood">Object-oriented design</span><span>Python</span><span>C#</span><span>Swift</span></div></div>
           <div class="skill"><h3 data-i18n="sk.gpu">Graphics and GPU</h3><div class="chips"><span>OpenGL</span><span>OpenGL ES</span><span>WebGL</span><span data-i18n="sk.rt">Real-time rendering</span><span data-i18n="sk.prof">GPU profiling and optimization</span></div></div>
-          <div class="skill"><h3 data-i18n="sk.ui">UI and visualization</h3><div class="chips"><span>Dear ImGui</span><span>Magnum</span><span>Unity</span><span>Qt</span></div></div>
+          <div class="skill"><h3 data-i18n="sk.ui">UI and visualization</h3><div class="chips"><span>Dear ImGui</span><span>Magnum</span><span>Unity</span><span>Qt</span><span>SwiftUI</span><span>AppKit</span></div></div>
           <div class="skill"><h3 data-i18n="sk.web">Web and streaming</h3><div class="chips"><span>WebAssembly</span><span>Emscripten</span><span>WebRTC</span><span>FFmpeg</span></div></div>
           <div class="skill"><h3 data-i18n="sk.maps">Data, maps and scenarios</h3><div class="chips"><span>Protocol Buffers</span><span>Lanelet2</span><span data-i18n="sk.tiles">Raster and vector tiles</span><span>ASAM OpenSCENARIO DSL</span></div></div>
           <div class="skill"><h3 data-i18n="sk.tools">Build and tooling</h3><div class="chips"><span>CMake</span><span>Bazel</span><span>Conan</span><span>vcpkg</span><span>GoogleTest</span><span>GDB</span><span>Git</span><span data-i18n="sk.vscode">VS Code extensions</span></div></div>
@@ -177,6 +177,21 @@
     <section id="projects">
       <div class="wrap">
         <h2 data-i18n="h.projects">Projects</h2>
+        <article class="feature" id="7zip-mac">
+          <a class="feature-shot" href="https://github.com/marekkijo/7zip-mac"><img src="assets/projects/7zip-mac.jpg" alt="An archive open in 7-Zip for macOS: files, sizes, packed sizes, CRC and compression method" loading="lazy" width="1280" height="671"></a>
+          <div class="feature-body">
+            <p class="feature-tag" data-i18n="zip.tag">Open source · macOS app · beta</p>
+            <h3><img src="assets/projects/7zip-mac-icon.png" alt="" width="40" height="40">7-Zip for macOS</h3>
+            <p data-i18n="zip.text">The 7-Zip File Manager, made native for the Mac. Double-click an archive and look inside before you extract: browse it like a folder, preview with Quick Look, drag files in and out, edit a file in any app and ⌘S writes it back into the archive. The familiar 7-Zip dialogs, a 7-Zip menu in Finder, checksums, and every format the 7-Zip engine reads.</p>
+            <p class="feature-note" data-i18n="zip.note">An independent, unofficial project: all archive work is done by the 7-Zip engine by Igor Pavlov.</p>
+            <div class="chips"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span data-i18n="zip.engine">7-Zip engine</span><span>Finder Sync</span><span data-i18n="zip.universal">Apple silicon + Intel</span><span>GPL-3.0</span></div>
+            <div class="cta">
+              <a class="btn primary" href="https://github.com/marekkijo/7zip-mac/releases/latest" data-i18n="zip.download">Download the beta</a>
+              <a class="btn" href="https://github.com/marekkijo/7zip-mac"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="pr.source">Source code</span></a>
+            </div>
+          </div>
+        </article>
+
         <div class="project-lead">
           <div>
             <h3 data-i18n="pr.demos.title">Graphics demos in the browser</h3>
