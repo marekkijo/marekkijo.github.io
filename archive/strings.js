@@ -31,7 +31,7 @@ window.PAGE_STRINGS = {
     'ar.renders.clips': 'Animacje z tych samych lat',
     'ar.maps.intro': 'Poziomy, które w latach 2002 i 2003 budowałem w QuArK-u do Half-Life: drzwi na zawiasach otwierane przyciskami, silos rakietowy, strażnicy przeciw żołnierzom, naukowiec na oskryptowanej ścieżce. Moja przeglądarka czyta oryginalne pliki .map, więc można je obejrzeć w 3D tutaj, razem z triggerami.',
     'ar.maps.open': 'Otwórz przeglądarkę map',
-    'ar.maps.text': 'Dziewięć map, krążenie wokół lub lot przez nie, widać, co uruchamia każdy przycisk i trigger.',
+    'ar.maps.text': 'Osiem map, krążenie wokół lub lot przez nie, widać, co uruchamia każdy przycisk i trigger.',
     'ar.museum.intro': 'PilotTV, strona z programem telewizyjnym, którą zrobiłem w styczniu 2005: ramki, mapy obrazków, kalkulator w JavaScripcie i formularz opinii. Jest zachowana tak, jak była, tylko bez muzyki w tle; nadal działa, poniżej.',
     'ar.museum.live': 'Sama strona (klikaj dni i kanały)',
     'ar.museum.note': 'Zaprojektowana na ekran 1024 × 768, przeskalowana. Formularz niczego nie wysyła.',
