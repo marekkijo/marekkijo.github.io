@@ -374,8 +374,8 @@ const DEMO_GROUPS = [
         name: 'tictactoe3d',
         title: { en: 'TicTacToe 3D', pl: 'Kółko i krzyżyk 3D' },
         text: {
-          en: 'A cube of 3, 4 or 5 cells a side, against the computer or a friend, as the original looked. On the left every plane of the cube that holds a line: click one to open it large and place the mark there. On the right the cube of brown rods with red balls and green stars, turned with the mouse.',
-          pl: 'Sześcian o boku 3, 4 albo 5 pól, przeciw komputerowi albo drugiej osobie, tak jak wyglądał oryginał. Po lewej każda płaszczyzna sześcianu, na której leży jakaś linia: kliknięcie otwiera ją w dużym widoku, gdzie stawia się znak. Po prawej sześcian z brązowych prętów z czerwonymi kulami i zielonymi gwiazdami, obracany myszą.',
+          en: 'A cube of 3, 4 or 5 cells a side, against the computer or a friend, as the original looked. On the left every plane of the cube that holds a line: click one to open it large and place the mark there. On the right the cube of brown rods, turned with the mouse, with O as three rings and X as three crosses, and under it the score.',
+          pl: 'Sześcian o boku 3, 4 albo 5 pól, przeciw komputerowi albo drugiej osobie, tak jak wyglądał oryginał. Po lewej każda płaszczyzna sześcianu, na której leży jakaś linia: kliknięcie otwiera ją w dużym widoku, gdzie stawia się znak. Po prawej sześcian z brązowych prętów, obracany myszą, w którym O to trzy okręgi, a X trzy krzyżyki, a pod nim wynik.',
         },
         about: {
           en: 'A full line of one mark wins in any of the 13 directions, across the diagonals of the whole cube too: 49 lines in 3 × 3 × 3, 76 in 4 × 4 × 4, 109 in 5 × 5 × 5. In 3 × 3 × 3 the first player who takes the center cannot lose, so a switch forbids it as the first move. The computer looks ahead with minimax and alpha-beta pruning over the most promising moves, deeper and deeper while a budget lasts, and scores a position by the lines still open to one player only.',
@@ -938,4 +938,6 @@ const CONTROL_NAMES_PL = {
   'Author': 'Autor',
   'Turn the cube': 'Obrót sześcianu',
   'Open a board, place a mark': 'Otwarcie planszy, postawienie znaku',
+  'Score panel': 'Panel wyniku',
+  'Reset the score': 'Wyzerowanie wyniku',
 };
