@@ -1,6 +1,6 @@
 // Language switcher. English lives in the HTML; other languages replace the
-// content of every [data-i18n] element. English is the default; the visitor's
-// choice is kept in localStorage and can be forced with ?lang=xx.
+// content of every [data-i18n] element. The choice is kept in localStorage
+// and can be forced with ?lang=xx.
 (function () {
   const STRINGS = {
     pl: {
@@ -121,7 +121,9 @@
       const saved = localStorage.getItem(KEY);
       if (SUPPORTED.includes(saved)) return saved;
     } catch (e) { /* storage blocked */ }
-    return 'en';
+    const nav = (navigator.languages || [navigator.language || 'en'])
+      .map((l) => l.slice(0, 2).toLowerCase());
+    return nav.find((l) => SUPPORTED.includes(l)) || 'en';
   }
 
   for (const b of document.querySelectorAll('.lang button')) {
