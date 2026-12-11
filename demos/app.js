@@ -170,7 +170,8 @@
       const saved = localStorage.getItem('lang');
       if (supported.includes(saved)) return saved;
     } catch (error) { /* storage blocked */ }
-    return 'en';
+    const preferred = (navigator.languages || [navigator.language || 'en']).map((tag) => tag.slice(0, 2).toLowerCase());
+    return preferred.find((tag) => supported.includes(tag)) || 'en';
   }
 
   // ---- Talking to the demo ----
