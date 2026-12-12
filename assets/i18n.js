@@ -18,6 +18,8 @@
       'hero.summary': 'Ponad 20 lat programowania, z czego około 18 zawodowo, głównie C++ wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly, a po godzinach tworzę <a href="7zip-mac/">7-Zip dla macOS</a>, natywną aplikację open source na Maca.',
       'hero.where': 'Monachium, Niemcy',
       'hero.demos': 'Dema graficzne',
+      'hero.cv': 'Pobierz CV (PDF)',
+      'hero.cvnote': 'CV udostępniam wyłącznie na potrzeby rekrutacji.',
       'stats.cpp': 'lat programowania',
       'stats.graphics': 'grafika zawodowo od',
       'stats.ad': 'lat w jeździe autonomicznej',
@@ -95,6 +97,8 @@
       'edu.thesis': 'Praca magisterska: <em>Programowanie procesora graficznego w celu uzyskania zaawansowanych efektów wizualnych</em> (C++, OpenGL, nVidia Cg). Dema z niej <a href="demos/">działają w przeglądarce</a>.',
       'edu.hobbies': 'Poza klawiaturą: fotografia, demoscena, wydajność sprzętu i retro konsole przenośne.',
       'footer.source': 'Kod źródłowy dem',
+      'footer.cv': 'CV (PDF)',
+      'footer.legal': 'Dane osobowe na tej stronie i w CV (PDF) udostępniam wyłącznie w celach rekrutacyjnych, zgodnie z rozporządzeniem (UE) 2016/679 (RODO). Proszę nie rozpowszechniać ich ani nie przechowywać po zakończeniu rekrutacji bez mojej zgody.',
     },
   };
   const SUPPORTED = ['en', 'pl'];

@@ -149,6 +149,8 @@ section > .wrap > p { max-width: 760px; }
 
 footer { color: var(--muted); font-size: 13px; padding: 64px 0 40px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; border-top: 1px solid var(--line); padding-top: 22px; }
+footer .legal { flex-basis: 100%; margin: 6px 0 0; font-size: 12px; max-width: 760px; }
+.hero .cv-note { color: var(--muted); font-size: 12.5px; max-width: 720px; margin: 10px 0 0; }
 
 @media (max-width: 760px) {
   .topbar nav { display: none; }
@@ -172,7 +174,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; border-top: 1px so
 
 @media print {
   body { background: #fff; color: #111; font-size: 12px; }
-  .topbar, .cta, #projects, #videos, footer { display: none; }
+  .topbar, .cta, .cv-note, #projects, #videos, footer { display: none; }
   .hero { padding: 0 0 10px; }
   .hero h1 span { color: #111; background: none; }
   .hero .summary, .job ul, .edu p { color: #222; }
