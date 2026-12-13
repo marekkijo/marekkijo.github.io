@@ -80,9 +80,10 @@
       <h1>Marek Kijo <span data-i18n="hero.title">C++ and real-time graphics</span></h1>
       <p class="summary" data-i18n="hero.summary">Over 20 years of programming, about 18 of them professionally, mostly C++ around real-time 3D: GPU drivers and WebGL at Samsung, map rendering at TomTom, and visualization, simulation and tooling for autonomous driving at Audi's AID, Argo AI and CARIAD. Lately a lot of it runs in the browser through WebAssembly, and on the side I build <a href="7zip-mac/">7-Zip for macOS</a>, an open-source native Mac app.</p>
       <p class="where" data-i18n="hero.where">Munich, Germany</p>
+      <p class="contact print-only"><span data-i18n="hero.where">Munich, Germany</span> · marekkijo@gmail.com · marekkijo.github.io · linkedin.com/in/marekkijo · github.com/marekkijo</p>
       <div class="cta">
         <a class="btn primary" href="demos/" data-i18n="hero.demos">Graphics demos</a>
-        <a class="btn" href="assets/Marek_Kijo_CV.pdf" download="Marek_Kijo_CV.pdf" type="application/pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47V1zM2 12.5h1.5V14h9v-1.5H14V15.5H2v-3z"/></svg><span data-i18n="hero.cv">Download CV (PDF)</span></a>
+        <a class="btn" href="assets/Marek_Kijo_CV.pdf" data-cv-pdf download type="application/pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47V1zM2 12.5h1.5V14h9v-1.5H14V15.5H2v-3z"/></svg><span data-i18n="hero.cv">Download CV (PDF)</span></a>
         <a class="btn" href="https://github.com/marekkijo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         <a class="btn" href="https://www.youtube.com/user/marekkijo/videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15.67 4.13a2 2 0 00-1.41-1.42C13.01 2.38 8 2.38 8 2.38s-5.01 0-6.26.33A2 2 0 00.33 4.13 21 21 0 000 8a21 21 0 00.33 3.87 2 2 0 001.41 1.42c1.25.33 6.26.33 6.26.33s5.01 0 6.26-.33a2 2 0 001.41-1.42A21 21 0 0016 8a21 21 0 00-.33-3.87zM6.4 10.4V5.6L10.56 8 6.4 10.4z"/></svg>YouTube</a>
         <a class="btn" href="https://www.linkedin.com/in/marekkijo"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1.6 0h12.8c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H1.6C.7 16 0 15.3 0 14.4V1.6C0 .7.7 0 1.6 0zm1 6v7.5h2.3V6H2.6zm1.15-3.6a1.35 1.35 0 100 2.7 1.35 1.35 0 000-2.7zM6.4 6v7.5h2.3V9.6c0-1 .5-1.6 1.3-1.6s1.2.5 1.2 1.6v3.9h2.3V9.1c0-2.1-1.1-3.3-2.8-3.3-1 0-1.7.5-2.1 1.1V6H6.4z"/></svg>LinkedIn</a>
@@ -104,59 +105,66 @@
         <h2 data-i18n="h.experience">Experience</h2>
         <ol class="timeline">
           <li class="job current">
-            <header><h3>Staff Software Engineer</h3><span class="company">CARIAD (Volkswagen Group)</span><span class="meta" data-i18n="job.cariad2.meta">Munich · 2023 – present</span></header>
-            <ul data-i18n="job.cariad2.body">
+            <header><h3>Staff Software Engineer</h3><span class="company">CARIAD (Volkswagen Group)</span><span class="meta" data-i18n="job.cariad2.meta">Munich · Oct 2023 – present</span></header>
+            <ul class="short" data-i18n="job.cariad2.body">
               <li>Visualization and simulation for autonomous driving.</li>
               <li>Remote rendering streamed to the browser over WebRTC.</li>
               <li>Lanelet2 HD map viewer and editor in the browser (Dear ImGui, Magnum, WebAssembly).</li>
               <li>Unity editor for ASAM OpenSCENARIO DSL scenarios.</li>
               <li>Implemented and developed a VS Code extension for working with simulation scenarios written in a DSL.</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.cariad2.more"><p class="lead">Visualization and simulation initiatives for autonomous vehicle development.</p><ul><li>Developed a proof-of-concept remote rendering system: server-side rendering with FFmpeg frame encoding, streamed to clients via WebRTC with real-time interactive input relay.</li><li>Designed and implemented a lightweight HD map viewer and editor for the Lanelet2 format using Dear ImGui, Magnum and WebAssembly (Emscripten) for in-browser execution.</li><li>Delivered a visual editor for ASAM OpenSCENARIO DSL simulation scenarios with real-time 3D scene reflection and simulation replay visualization, built with Unity and C#.</li><li>Developed a VS Code extension for working with simulation scenarios written in a DSL.</li></ul></div></details>
           </li>
           <li class="job">
-            <header><h3>Senior Visualization Software Engineer</h3><span class="company">Argo AI</span><span class="meta" data-i18n="job.argo.meta">Munich · 2022 – 2023</span></header>
-            <ul data-i18n="job.argo.body">
+            <header><h3>Senior Visualization Software Engineer</h3><span class="company">Argo AI</span><span class="meta" data-i18n="job.argo.meta">Munich · Jan 2022 – Oct 2023</span></header>
+            <ul class="short" data-i18n="job.argo.body">
               <li>Diagnostics visualization for the self-driving stack in C++, Dear ImGui and Magnum.</li>
               <li>Led its move to the browser with WebAssembly and WebRTC.</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.argo.more"><p class="lead">Internal visualization toolkit for AV diagnostics and development (transferred to CARIAD in Oct 2023).</p><ul><li>Extended AV diagnostics visualization of detected objects, ego state and sensor parameters using Dear ImGui, C++17 and OpenGL/Magnum within a Bazel build environment.</li><li>Led the migration of the visualization system to the browser using WebAssembly (Emscripten) and WebRTC, establishing real-time sandboxed streaming of sensor data and predictions.</li></ul></div></details>
           </li>
           <li class="job">
-            <header><h3>Software Technical Lead</h3><span class="company">CARIAD (Volkswagen Group)</span><span class="meta" data-i18n="job.cariad1.meta">Munich · 2020 – 2021</span></header>
-            <ul data-i18n="job.cariad1.body">
+            <header><h3>Software Technical Lead</h3><span class="company">CARIAD (Volkswagen Group)</span><span class="meta" data-i18n="job.cariad1.meta">Munich · Sep 2020 – Dec 2021</span></header>
+            <ul class="short" data-i18n="job.cariad1.body">
               <li>HD map data transport and storage for driver assistance.</li>
               <li>A Protocol Buffers based transport layer and a hybrid storage for fast map access.</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.cariad1.more"><p class="lead">Core team for HD map data transport, sensor data fusion and ADAS-related storage.</p><ul><li>Designed a data transport layer using an internal Protocol Buffers based protocol.</li><li>Developed a hybrid storage solution combining database systems with native data structures for optimised map data access; maintained C++ and Python components with GoogleTest coverage.</li></ul></div></details>
           </li>
           <li class="job">
-            <header><h3>Senior Software Engineer</h3><span class="company">Autonomous Intelligent Driving (Audi)</span><span class="meta" data-i18n="job.aid.meta">Munich · 2019 – 2020</span></header>
-            <ul data-i18n="job.aid.body">
+            <header><h3>Senior Software Engineer</h3><span class="company">Autonomous Intelligent Driving (Audi)</span><span class="meta" data-i18n="job.aid.meta">Munich · Jul 2019 – Jun 2020</span></header>
+            <ul class="short" data-i18n="job.aid.body">
               <li>The map model of the self-driving stack: versioned binary serialization.</li>
               <li>Localization feature tools and the map pipeline.</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.aid.more"><p class="lead">Autonomous Map Subsystem team: custom map model for the internal self-driving stack.</p><ul><li>Implemented binary serialization with versioning and type validation for the map model.</li><li>Developed localization feature processing tools: clustering, KPI generation, export to exchange formats and localization-specific data management.</li><li>Contributed to map pipeline tools (compilers, validators, release automation), runtime C++14/Python libraries for map sampling and editing, and artificial map generation for testing.</li></ul></div></details>
           </li>
           <li class="job">
-            <header><h3>Senior Visualization Software Engineer</h3><span class="company">TomTom</span><span class="meta" data-i18n="job.tomtom.meta">Lodz · 2016 – 2019</span></header>
-            <ul data-i18n="job.tomtom.body">
+            <header><h3>Senior Visualization Software Engineer</h3><span class="company">TomTom</span><span class="meta" data-i18n="job.tomtom.meta">Lodz / remote · Aug 2016 – Jun 2019</span></header>
+            <ul class="short" data-i18n="job.tomtom.body">
               <li>Cross-platform map rendering in C++ and OpenGL ES 3.0 for Android, iOS and desktop.</li>
               <li>A cloud service composing map tiles on the fly.</li>
               <li>The rendering project later won the <a href="https://www.tiobe.com/news/item/qa-award-2021-q4/">TIOBE software quality award</a> for mid-sized projects (Q4 2021).</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.tomtom.more"><p class="lead">High-quality map rendering project (TIOBE Award for best mid-sized project, Q4 2021) and cloud-based map delivery.</p><ul><li>Developed cross-platform C++11 rendering with Boost and OpenGL ES 3.0; implemented client apps for Android, iOS and desktop (Qt); maintained GoogleTest coverage.</li><li>Built a high-performance cloud map tile delivery service in C++ supporting dynamic day/night styles, satellite imagery, real-time traffic and on-the-fly raster/vector tile composition over HTTP.</li></ul></div></details>
           </li>
           <li class="job">
-            <header><h3>Senior Graphics Software Engineer</h3><span class="company">Samsung R&amp;D</span><span class="meta" data-i18n="job.samsung.meta">Lodz · 2013 – 2016</span></header>
-            <ul data-i18n="job.samsung.body">
+            <header><h3>Senior Graphics Software Engineer</h3><span class="company">Samsung R&amp;D</span><span class="meta" data-i18n="job.samsung.meta">Lodz · Sep 2013 – Jul 2016</span></header>
+            <ul class="short" data-i18n="job.samsung.body">
               <li>OpenGL ES 3.x in a GPU simulator and user-mode driver.</li>
               <li>GPU performance counters.</li>
               <li>WebGL 2.0 features in WebKit.</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.samsung.more"><p class="lead">GPU functional simulator, user-mode OpenGL driver and WebKit engine contributions.</p><ul><li>Implemented and fixed OpenGL ES 3.x features across the simulator and driver from conformance test results; added GPU performance counters and hardware image compression simulation.</li><li>Contributed WebGL 2.0 features to WebKit; profiled and optimised memory and rendering performance.</li><li>Built a sensor-based orientation web demo: WebSocket server (POSIX/Android NDK), Android Sensor API broadcast service and a WebGL phone visualizer.</li></ul></div></details>
           </li>
           <li class="job">
             <header><h3 data-i18n="job.earlier.title">Earlier</h3><span class="meta" data-i18n="job.earlier.meta">Lodz · 2010 – 2013</span></header>
-            <ul data-i18n="job.earlier.body">
+            <ul class="short" data-i18n="job.earlier.body">
               <li>ACCESS Europe: team leader, DLNA multimedia for car infotainment.</li>
               <li>Fluid-Desk: C++ and .NET production tooling.</li>
               <li>Comarch: mobile messaging and test automation.</li>
             </ul>
+            <details class="more"><summary data-i18n="job.more">Details</summary><div data-i18n="job.earlier.more"><div class="role"><h4>Senior Software Engineer / Team Leader · ACCESS Europe (via Abastra)<span class="dates">Jun 2012 – Aug 2013</span></h4><p>Cross-platform DLNA multimedia solution for car infotainment: JNI/NDK wrappers (Android), Objective-C sample apps (iOS), POSIX C portability layers (Linux/Windows), C++/C# DLNA API wrappers (Windows).</p></div><div class="role"><h4>Senior Software Developer · Fluid-Desk<span class="dates">Nov 2011 – May 2012</span></h4><p>C++/.NET production pipeline tooling for Salvagnini metal-sheet machinery: subcomponent tracking, parameterisation, optimised sheet layout generation and configurable post-production reporting (CSV/XML).</p></div><div class="role"><h4>Software Developer / Tester · Comarch<span class="dates">May 2010 – Sep 2011</span></h4><p>Automated test adaptation for Nokia devices; XMPP mobile messaging application; technical workshops at local universities.</p></div></div></details>
           </li>
         </ol>
       </div>
@@ -233,7 +241,7 @@
       <a href="mailto:marekkijo@gmail.com">marekkijo@gmail.com</a>
       <a href="https://www.linkedin.com/in/marekkijo">LinkedIn</a>
       <a href="https://github.com/marekkijo/sandbox" data-i18n="footer.source">Source of the demos</a>
-      <a href="assets/Marek_Kijo_CV.pdf" download="Marek_Kijo_CV.pdf" data-i18n="footer.cv">CV (PDF)</a>
+      <a href="assets/Marek_Kijo_CV.pdf" data-cv-pdf download data-i18n="footer.cv">CV (PDF)</a>
       <p class="legal" data-i18n="footer.legal">Personal data on this site and in the CV (PDF) is shared for recruitment purposes only, under Regulation (EU) 2016/679 (GDPR). Please do not redistribute it or keep it beyond the recruitment process without my consent.</p>
     </div>
   </footer>
@@ -310,6 +318,17 @@
       }));
     };
     window.renderProjects(document.documentElement.lang);
+  </script>
+  <script>
+    // Printing (and the generated CV PDF) shows the full job descriptions.
+    {
+      let opened = [];
+      addEventListener('beforeprint', () => {
+        opened = [...document.querySelectorAll('details.more:not([open])')];
+        for (const d of opened) d.open = true;
+      });
+      addEventListener('afterprint', () => { for (const d of opened) d.open = false; });
+    }
   </script>
 </body>
 </html>

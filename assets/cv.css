@@ -172,15 +172,72 @@ footer .legal { flex-basis: 100%; margin: 6px 0 0; font-size: 12px; max-width: 7
   .btn.small { padding: 5px 12px; font-size: 13px; }
 }
 
+/* Full job descriptions (folded on screen, always shown in print and in the CV PDF) */
+.more { margin-top: 6px; }
+.more summary { cursor: pointer; color: var(--accent); font-size: 13.5px; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "▸"; font-size: 11px; transition: transform .15s; }
+.more[open] summary::before { transform: rotate(90deg); }
+.more .lead { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+.more .role { margin-top: 10px; }
+.more h4 { margin: 0; font-size: 15px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.more h4 .dates { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: auto; }
+.more .role p { margin: 2px 0 0; color: #cfd3da; font-size: 14.5px; }
+.print-only { display: none; }
+
 @media print {
-  body { background: #fff; color: #111; font-size: 12px; }
-  .topbar, .cta, .cv-note, #projects, #videos, footer { display: none; }
-  .hero { padding: 0 0 10px; }
-  .hero h1 span { color: #111; background: none; }
-  .hero .summary, .job ul, .edu p { color: #222; }
-  .stat, .skill, .edu { background: none; border-color: #ccc; }
-  .chips span { background: none; border-color: #ccc; }
-  section { padding: 16px 0 0; }
-  .job { break-inside: avoid; padding-bottom: 14px; }
-  a { color: #111; }
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  html { scroll-behavior: auto; background: #fff; color-scheme: light; }
+  body { background: #fff; color: #222; font: 9.4pt/1.42 Arial, "Liberation Sans", Arimo, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  a { color: inherit; }
+  .print-only { display: block; }
+  .topbar, .cta, .cv-note, .stats, .hero .where, footer, .job > ul.short, .more summary,
+  #group-grid, #videos, #video-grid, .spotlight-shot, .spotlight-tag, .spotlight-note, .spotlight h3 img, .spotlight .chips { display: none !important; }
+  .hero { padding: 0 0 4pt; border-bottom: 1.5pt solid #1a3a5c; }
+  .hero .eyebrow { display: none; }
+  .hero h1 { font-size: 22pt; color: #1a3a5c; letter-spacing: -.3pt; }
+  .hero h1 span { display: block; font-size: 10.5pt; color: #2b6cb0; font-weight: 500; margin-top: 2pt; }
+  .hero h1 span::before { content: "Staff Software Engineer · "; }
+  .hero .contact { margin: 4pt 0 0; font-size: 8.6pt; color: #444; }
+  .hero .summary { font-size: 9.4pt; color: #222; max-width: none; margin: 6pt 0 2pt; }
+  .hero .summary a { color: inherit; }
+  section { padding: 9pt 0 0; }
+  section h2 { font-size: 10pt; color: #1a3a5c; letter-spacing: 1pt; margin: 0 0 5pt; padding-bottom: 2pt; border-bottom: .6pt solid #9fb3c8; }
+  .timeline::before, .job::before { display: none; }
+  .job { padding: 0 0 6pt; break-inside: avoid; }
+  .job header { gap: 0 8pt; }
+  .job h3 { font-size: 9.8pt; color: #1a3a5c; }
+  .job .company { color: #333; font-weight: 500; }
+  .job .company::before { content: "· "; color: #888; }
+  .job .meta { font-size: 8.6pt; color: #666; }
+  .more { margin: 0; }
+  .more .lead { margin: 1pt 0 0; font-size: 9.2pt; color: #333; font-style: italic; }
+  .more ul { list-style: disc; margin: 2pt 0 0; padding-left: 13pt; font-size: 9.2pt; color: #222; }
+  .more li { margin: 1pt 0; }
+  .more .role { margin-top: 3pt; break-inside: avoid; }
+  .more h4 { font-size: 9.4pt; color: #1a3a5c; }
+  .more h4 .dates { font-size: 8.6pt; color: #666; }
+  .more .role p { font-size: 9.2pt; color: #222; margin: 0; }
+  .skills { display: block; }
+  .skill { display: flex; gap: 8pt; background: none; border: 0; padding: 0; margin: 0 0 1.5pt; border-radius: 0; }
+  .skill h3 { flex: 0 0 42mm; margin: 0; font-size: 9pt; color: #1a3a5c; }
+  .chips { display: block; }
+  .chips span { display: inline; font-size: 9pt; padding: 0; border: 0; background: none; border-radius: 0; color: #222; }
+  .chips span + span::before { content: ", "; }
+  .spotlight { display: block; background: none; border: 0; padding: 0; margin: 0 0 4pt; overflow: visible; border-radius: 0; }
+  .spotlight-body { padding: 0; }
+  .spotlight h3 { display: block; font-size: 9.8pt; margin: 0; color: #1a3a5c; letter-spacing: 0; }
+  .spotlight h3 a { color: #1a3a5c; }
+  .spotlight h3::after { content: " · github.com/marekkijo/7zip-mac"; font-weight: 400; color: #555; font-size: 8.6pt; }
+  .spotlight-body > p { margin: 1pt 0 0; font-size: 9.2pt; color: #222; }
+  .project-lead { display: block; margin: 0; }
+  .project-lead h3 { font-size: 9.8pt; margin: 0; color: #1a3a5c; }
+  .project-lead h3::after { content: " · marekkijo.github.io/demos"; font-weight: 400; color: #555; font-size: 8.6pt; }
+  .project-lead p { margin: 1pt 0 0; font-size: 9.2pt; color: #222; }
+  .edu { background: none; border: 0; padding: 0; max-width: none; }
+  .edu h3 { font-size: 9.8pt; color: #1a3a5c; }
+  .edu p { font-size: 9.2pt; color: #222; margin: 1pt 0 0; }
+  #education .more-title { margin: 4pt 0 0; font-size: 9.2pt; color: #222; }
+  h2, h3, h4 { break-after: avoid; }
 }

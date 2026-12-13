@@ -1,0 +1,50 @@
+# The home page is the single source of the CV: whenever it changes, print it to
+# assets/Marek_Kijo_CV.pdf (EN) and assets/Marek_Kijo_CV_PL.pdf (PL) and commit them.
+name: CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - assets/cv.css
+      - assets/i18n.js
+      - tools/cv-pdf.mjs
+      - .github/workflows/cv-pdf.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Print the CV
+        run: node tools/cv-pdf.mjs
+      - name: Commit the PDFs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/Marek_Kijo_CV.pdf assets/Marek_Kijo_CV_PL.pdf
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "CV PDF from the home page"
+          git push
+          # A push made with the workflow token does not start a Pages build by itself.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed"
