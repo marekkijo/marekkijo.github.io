@@ -73,6 +73,8 @@
       'sk.tiles': 'Kafelki rastrowe i wektorowe',
       'sk.tools': 'Budowanie i narzędzia',
       'sk.vscode': 'Rozszerzenia VS Code',
+      'sk.ai': 'Programowanie wspomagane AI',
+      'sk.rust': 'Rust (podstawy)',
       'sk.platforms': 'Platformy',
       'sk.browser': 'Przeglądarka',
       'sk.spoken': 'Języki',
