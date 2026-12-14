@@ -15,7 +15,7 @@
       'pr.archive.text': 'Filmy z moich programów, rendery z 3ds Max z 2002 roku, mapy do Half-Life i moja strona z 2005 roku.',
       'hero.eyebrow': 'Staff Software Engineer',
       'hero.title': 'C++ i grafika czasu rzeczywistego',
-      'hero.summary': 'Ponad 20 lat programowania, z czego około 18 zawodowo, głównie C++ wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly, a po godzinach tworzę <a href="7zip-mac/">7-Zip dla macOS</a>, natywną aplikację open source na Maca.',
+      'hero.summary': 'Ponad 20 lat programowania, z czego około 18 zawodowo, głównie C++ wokół grafiki 3D czasu rzeczywistego: sterowniki GPU i WebGL w Samsungu, renderowanie map w TomTomie oraz wizualizacja, symulacja i narzędzia dla jazdy autonomicznej w AID (Audi), Argo AI i CARIAD. Ostatnio wiele z tego działa w przeglądarce dzięki WebAssembly, a po godzinach tworzę <a href="7zip-mac/">7-Zip dla macOS</a>, natywną aplikację open source na Maca. Łatwo przechodzę między domenami i technologiami, samodzielnie prowadzę projekty od prototypu do narzędzia używanego na co dzień, automatyzuję powtarzalną pracę i dbam o jakość oraz wygodę użycia.',
       'hero.where': 'Monachium, Niemcy',
       'hero.demos': 'Dema graficzne',
       'hero.cv': 'Pobierz CV (PDF)',
