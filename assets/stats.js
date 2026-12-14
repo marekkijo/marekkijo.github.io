@@ -29,7 +29,8 @@
 
   const script = document.createElement('script');
   script.async = true;
-  script.src = 'https://gc.zgo.at/count.js';
+  // A copy of GoatCounter's count.js on this site: browser tracking protection blocks gc.zgo.at.
+  script.src = new URL('gc.js', tag ? tag.src : location.href).href;
   script.dataset.goatcounter = 'https://marekkijo.goatcounter.com/count';
   if (hashRoutes) {
     script.addEventListener('load', () => {
